@@ -1,0 +1,896 @@
+{
+  "case": {
+    "index": 5,
+    "stimulus": "multilevel",
+    "source_ohm": 50,
+    "hold_fF": 10,
+    "hardware_group": "R50_C10"
+  },
+  "rows": [
+    {
+      "conversion": 0,
+      "target_code": 64,
+      "target_diff_V": 0.000390625,
+      "intended_edges_s": [
+        3.8e-11,
+        5.5e-11,
+        6.5e-11
+      ],
+      "measured_edges_s": [
+        3.8e-11,
+        5.5e-11,
+        6.5e-11
+      ],
+      "edge_error_ps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": 0.0003906250000000888,
+        "target_error_lsb": 1.136590821460004e-13,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.01291005111675303,
+        "target_error_lsb": 16.024865429443878,
+        "cm_V": 0.744090990718828,
+        "cm_error_mV": -12.76400928117205
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.01526979779992188,
+        "target_error_lsb": 19.045341183900007,
+        "cm_V": 0.7436775432219895,
+        "cm_error_mV": -13.177456778010521
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.015139295024449884,
+        "target_error_lsb": 18.87829763129585,
+        "cm_V": 0.7670831420772828,
+        "cm_error_mV": 10.228142077282731
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.015441424207287113,
+        "target_error_lsb": 19.265022985327505,
+        "cm_V": 0.7675751283655441,
+        "cm_error_mV": 10.720128365544035
+      },
+      "handoff_at_low": {
+        "diff_V": 0.025027095123576704,
+        "target_error_lsb": 31.53468175817818,
+        "cm_V": 0.8359625785276033,
+        "cm_error_mV": 79.1075785276032
+      },
+      "handoff_at_main": {
+        "diff_V": 0.02065245518875225,
+        "target_error_lsb": 25.93514264160288,
+        "cm_V": 0.8372876256683865,
+        "cm_error_mV": 80.43262566838649
+      },
+      "sampled_dac": {
+        "diff_V": 0.024606790896378294,
+        "target_error_lsb": 30.996692347364217,
+        "cm_V": 0.8504541356391686,
+        "cm_error_mV": 93.59913563916855
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 1,
+      "target_code": 0,
+      "target_diff_V": -0.049609375000000004,
+      "intended_edges_s": [
+        6.094285714285714e-10,
+        6.264285714285714e-10,
+        6.364285714285714e-10
+      ],
+      "measured_edges_s": [
+        6.094285714285714e-10,
+        6.264285714285714e-10,
+        6.364285714285715e-10
+      ],
+      "edge_error_ps": [
+        0.0,
+        0.0,
+        1.0339757656912846e-13
+      ],
+      "source_at_master": {
+        "diff_V": -0.049609374999999956,
+        "target_error_lsb": 6.217248937900877e-14,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": -0.03725285782215704,
+        "target_error_lsb": 15.816341987638998,
+        "cm_V": 0.7563435122318862,
+        "cm_error_mV": -0.5114877681138275
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.030425943008451806,
+        "target_error_lsb": 24.554792949181692,
+        "cm_V": 0.7560077768753712,
+        "cm_error_mV": -0.8472231246288153
+      },
+      "primary_hold_at_low": {
+        "diff_V": -0.03376070581313517,
+        "target_error_lsb": 20.286296559186983,
+        "cm_V": 0.7796315623171279,
+        "cm_error_mV": 22.77656231712788
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.034663672151050595,
+        "target_error_lsb": 19.13049964665524,
+        "cm_V": 0.780170841748556,
+        "cm_error_mV": 23.315841748555943
+      },
+      "handoff_at_low": {
+        "diff_V": -0.004705690760435255,
+        "target_error_lsb": 57.476715826642874,
+        "cm_V": 0.8342459926834086,
+        "cm_error_mV": 77.39099268340854
+      },
+      "handoff_at_main": {
+        "diff_V": -0.009176819959780147,
+        "target_error_lsb": 51.75367045148141,
+        "cm_V": 0.8359918961678112,
+        "cm_error_mV": 79.13689616781116
+      },
+      "sampled_dac": {
+        "diff_V": -0.006161408993516693,
+        "target_error_lsb": 55.61339648829863,
+        "cm_V": 0.8487990767798586,
+        "cm_error_mV": 91.94407677985849
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 2,
+      "target_code": 127,
+      "target_diff_V": 0.049609375000000004,
+      "intended_edges_s": [
+        1.180857142857143e-09,
+        1.1978571428571428e-09,
+        1.207857142857143e-09
+      ],
+      "measured_edges_s": [
+        1.1808571428571427e-09,
+        1.1978571428571432e-09,
+        1.2078571428571431e-09
+      ],
+      "edge_error_ps": [
+        -2.0679515313825692e-13,
+        4.1359030627651384e-13,
+        2.0679515313825692e-13
+      ],
+      "source_at_master": {
+        "diff_V": 0.049609374999999956,
+        "target_error_lsb": -6.217248937900877e-14,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.037099653456944326,
+        "target_error_lsb": -16.012443575111266,
+        "cm_V": 0.7563466864392357,
+        "cm_error_mV": -0.5083135607643063
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.02999723009766364,
+        "target_error_lsb": -25.103545474990543,
+        "cm_V": 0.7560192872977609,
+        "cm_error_mV": -0.8357127022391442
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.03433012667257884,
+        "target_error_lsb": -19.557437859099085,
+        "cm_V": 0.779655899175069,
+        "cm_error_mV": 22.80089917506889
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.034469013632882795,
+        "target_error_lsb": -19.379662549910027,
+        "cm_V": 0.7801982791636832,
+        "cm_error_mV": 23.34327916368317
+      },
+      "handoff_at_low": {
+        "diff_V": 0.01120593566466943,
+        "target_error_lsb": -49.15640234922313,
+        "cm_V": 0.8340559962996422,
+        "cm_error_mV": 77.20099629964217
+      },
+      "handoff_at_main": {
+        "diff_V": 0.013982939374703629,
+        "target_error_lsb": -45.601837600379355,
+        "cm_V": 0.8358652453454554,
+        "cm_error_mV": 79.0102453454553
+      },
+      "sampled_dac": {
+        "diff_V": 0.01258075928908775,
+        "target_error_lsb": -47.39662810996768,
+        "cm_V": 0.8486047947669593,
+        "cm_error_mV": 91.74979476695921
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 3,
+      "target_code": 31,
+      "target_diff_V": -0.025390625,
+      "intended_edges_s": [
+        1.7522857142857142e-09,
+        1.769285714285714e-09,
+        1.7792857142857142e-09
+      ],
+      "measured_edges_s": [
+        1.7522857142857144e-09,
+        1.7692857142857143e-09,
+        1.7792857142857142e-09
+      ],
+      "edge_error_ps": [
+        2.0679515313825692e-13,
+        2.0679515313825692e-13,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": -0.025390625,
+        "target_error_lsb": 0.0,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": -0.021053281316769423,
+        "target_error_lsb": 5.551799914535138,
+        "cm_V": 0.7563740023786012,
+        "cm_error_mV": -0.4809976213988598
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.019200683695537846,
+        "target_error_lsb": 7.9231248697115575,
+        "cm_V": 0.7560237857208982,
+        "cm_error_mV": -0.8312142791018218
+      },
+      "primary_hold_at_low": {
+        "diff_V": -0.01986862648875265,
+        "target_error_lsb": 7.068158094396608,
+        "cm_V": 0.7795232855646813,
+        "cm_error_mV": 22.668285564681256
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.020778501727833576,
+        "target_error_lsb": 5.903517788373023,
+        "cm_V": 0.7800635148790198,
+        "cm_error_mV": 23.20851487901976
+      },
+      "handoff_at_low": {
+        "diff_V": -0.0027556585779645593,
+        "target_error_lsb": 28.972757020205364,
+        "cm_V": 0.834136623421194,
+        "cm_error_mV": 77.28162342119393
+      },
+      "handoff_at_main": {
+        "diff_V": -0.005447181322298045,
+        "target_error_lsb": 25.527607907458503,
+        "cm_V": 0.8358852412652149,
+        "cm_error_mV": 79.03024126521485
+      },
+      "sampled_dac": {
+        "diff_V": -0.0036278361139362447,
+        "target_error_lsb": 27.856369774161607,
+        "cm_V": 0.8487074407726336,
+        "cm_error_mV": 91.85244077263354
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 4,
+      "target_code": 96,
+      "target_diff_V": 0.025390625,
+      "intended_edges_s": [
+        2.3237142857142858e-09,
+        2.3407142857142856e-09,
+        2.3507142857142858e-09
+      ],
+      "measured_edges_s": [
+        2.323714285714286e-09,
+        2.340714285714286e-09,
+        2.350714285714286e-09
+      ],
+      "edge_error_ps": [
+        4.1359030627651384e-13,
+        4.1359030627651384e-13,
+        4.1359030627651384e-13
+      ],
+      "source_at_master": {
+        "diff_V": 0.025390625,
+        "target_error_lsb": 0.0,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.017171640116094955,
+        "target_error_lsb": -10.520300651398458,
+        "cm_V": 0.7563633678506081,
+        "cm_error_mV": -0.49163214939196287
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.01278377204906933,
+        "target_error_lsb": -16.136771777191257,
+        "cm_V": 0.7560018670496543,
+        "cm_error_mV": -0.8531329503457252
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.015076398087416676,
+        "target_error_lsb": -13.202210448106655,
+        "cm_V": 0.779530804106521,
+        "cm_error_mV": 22.675804106520925
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.01520461170426679,
+        "target_error_lsb": -13.038097018538508,
+        "cm_V": 0.7800725809826385,
+        "cm_error_mV": 23.217580982638488
+      },
+      "handoff_at_low": {
+        "diff_V": 0.0031075357884718935,
+        "target_error_lsb": -28.522354190755976,
+        "cm_V": 0.8340502923591424,
+        "cm_error_mV": 77.19529235914236
+      },
+      "handoff_at_main": {
+        "diff_V": 0.004931705273278464,
+        "target_error_lsb": -26.187417250203566,
+        "cm_V": 0.8358280941019505,
+        "cm_error_mV": 78.97309410195041
+      },
+      "sampled_dac": {
+        "diff_V": 0.00396051920114282,
+        "target_error_lsb": -27.43053542253719,
+        "cm_V": 0.8486249895830489,
+        "cm_error_mV": 91.76998958304883
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 5,
+      "target_code": 63,
+      "target_diff_V": -0.000390625,
+      "intended_edges_s": [
+        2.8951428571428573e-09,
+        2.912142857142857e-09,
+        2.9221428571428573e-09
+      ],
+      "measured_edges_s": [
+        2.895142857142857e-09,
+        2.912142857142857e-09,
+        2.922142857142857e-09
+      ],
+      "edge_error_ps": [
+        -4.1359030627651384e-13,
+        0.0,
+        -4.1359030627651384e-13
+      ],
+      "source_at_master": {
+        "diff_V": -0.0003906250000000888,
+        "target_error_lsb": -1.136590821460004e-13,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": -0.007179108483397312,
+        "target_error_lsb": -8.689258858748557,
+        "cm_V": 0.7564022172972782,
+        "cm_error_mV": -0.4527827027218656
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.011473221367348296,
+        "target_error_lsb": -14.185723350205818,
+        "cm_V": 0.7560099594399828,
+        "cm_error_mV": -0.8450405600172184
+      },
+      "primary_hold_at_low": {
+        "diff_V": -0.009321753226522067,
+        "target_error_lsb": -11.431844129948244,
+        "cm_V": 0.7794804467824747,
+        "cm_error_mV": 22.62544678247469
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.010254508238520699,
+        "target_error_lsb": -12.625770545306493,
+        "cm_V": 0.7800234815959022,
+        "cm_error_mV": 23.168481595902122
+      },
+      "handoff_at_low": {
+        "diff_V": -0.004260131746473772,
+        "target_error_lsb": -4.952968635486428,
+        "cm_V": 0.8341072448361577,
+        "cm_error_mV": 77.25224483615767
+      },
+      "handoff_at_main": {
+        "diff_V": -0.004674847672186289,
+        "target_error_lsb": -5.4838050203984485,
+        "cm_V": 0.8359083531311218,
+        "cm_error_mV": 79.05335313112172
+      },
+      "sampled_dac": {
+        "diff_V": -0.004377868646875505,
+        "target_error_lsb": -5.103671868000645,
+        "cm_V": 0.8486405326053872,
+        "cm_error_mV": 91.78553260538713
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 6,
+      "target_code": 65,
+      "target_diff_V": 0.0011718750000000002,
+      "intended_edges_s": [
+        3.4665714285714284e-09,
+        3.4835714285714282e-09,
+        3.4935714285714284e-09
+      ],
+      "measured_edges_s": [
+        3.4665714285714284e-09,
+        3.4835714285714286e-09,
+        3.493571428571429e-09
+      ],
+      "edge_error_ps": [
+        0.0,
+        4.1359030627651384e-13,
+        4.1359030627651384e-13
+      ],
+      "source_at_master": {
+        "diff_V": 0.0011718750000000444,
+        "target_error_lsb": 5.6621374255882984e-14,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.00011412424442924785,
+        "target_error_lsb": -1.353920967130563,
+        "cm_V": 0.7563836481135942,
+        "cm_error_mV": -0.47135188640590187
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.00052727247650175,
+        "target_error_lsb": -2.17490876992224,
+        "cm_V": 0.7560165106970457,
+        "cm_error_mV": -0.8384893029543816
+      },
+      "primary_hold_at_low": {
+        "diff_V": -0.0003338763930601507,
+        "target_error_lsb": -1.9273617831169931,
+        "cm_V": 0.7795018619076206,
+        "cm_error_mV": 22.646861907620554
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.00019298817335922092,
+        "target_error_lsb": -1.747024861899803,
+        "cm_V": 0.7800439792843892,
+        "cm_error_mV": 23.18897928438912
+      },
+      "handoff_at_low": {
+        "diff_V": -0.0006697371262808227,
+        "target_error_lsb": -2.357263521639453,
+        "cm_V": 0.8340643622623747,
+        "cm_error_mV": 77.20936226237463
+      },
+      "handoff_at_main": {
+        "diff_V": -0.00041303023717376153,
+        "target_error_lsb": -2.0286787035824148,
+        "cm_V": 0.8358653407670389,
+        "cm_error_mV": 79.01034076703883
+      },
+      "sampled_dac": {
+        "diff_V": -0.00044710690927241004,
+        "target_error_lsb": -2.072296843868685,
+        "cm_V": 0.8486163303359828,
+        "cm_error_mV": 91.76133033598278
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 7,
+      "target_code": 85,
+      "target_diff_V": 0.016796875,
+      "intended_edges_s": [
+        4.038e-09,
+        4.0550000000000006e-09,
+        4.065e-09
+      ],
+      "measured_edges_s": [
+        4.038000000000001e-09,
+        4.055e-09,
+        4.0649999999999995e-09
+      ],
+      "edge_error_ps": [
+        8.271806125530277e-13,
+        -8.271806125530277e-13,
+        -8.271806125530277e-13
+      ],
+      "source_at_master": {
+        "diff_V": 0.016796875000000044,
+        "target_error_lsb": 5.773159728050814e-14,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.004212684615474416,
+        "target_error_lsb": -16.107763692192744,
+        "cm_V": 0.7563917027723657,
+        "cm_error_mV": -0.46329722763438497
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.003783223424660531,
+        "target_error_lsb": -26.342525983565476,
+        "cm_V": 0.7560017753849246,
+        "cm_error_mV": -0.8532246150754208
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.00036243405837566023,
+        "target_error_lsb": -21.03608440527915,
+        "cm_V": 0.7794880065817272,
+        "cm_error_mV": 22.633006581727177
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.000561458270420423,
+        "target_error_lsb": -22.218666586138138,
+        "cm_V": 0.7800307426585342,
+        "cm_error_mV": 23.17574265853417
+      },
+      "handoff_at_low": {
+        "diff_V": -0.0014769628194299944,
+        "target_error_lsb": -23.39051240887039,
+        "cm_V": 0.8340111212140036,
+        "cm_error_mV": 77.1561212140035
+      },
+      "handoff_at_main": {
+        "diff_V": -0.0010180297770943092,
+        "target_error_lsb": -22.803078114680712,
+        "cm_V": 0.8357608713714677,
+        "cm_error_mV": 78.90587137146765
+      },
+      "sampled_dac": {
+        "diff_V": -0.0012195053542974899,
+        "target_error_lsb": -23.060966853500783,
+        "cm_V": 0.8486194336129069,
+        "cm_error_mV": 91.76443361290687
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 8,
+      "target_code": 42,
+      "target_diff_V": -0.016796875,
+      "intended_edges_s": [
+        4.6094285714285714e-09,
+        4.626428571428572e-09,
+        4.6364285714285714e-09
+      ],
+      "measured_edges_s": [
+        4.6094285714285714e-09,
+        4.626428571428571e-09,
+        4.6364285714285714e-09
+      ],
+      "edge_error_ps": [
+        0.0,
+        -8.271806125530277e-13,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": -0.016796875000000044,
+        "target_error_lsb": -5.773159728050814e-14,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": -0.003855275725871077,
+        "target_error_lsb": 16.565247070885018,
+        "cm_V": 0.75639460118084,
+        "cm_error_mV": -0.4603988191600461
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.0043836403270792745,
+        "target_error_lsb": 27.111059618661468,
+        "cm_V": 0.755984439562952,
+        "cm_error_mV": -0.8705604370480291
+      },
+      "primary_hold_at_low": {
+        "diff_V": 8.490748388556568e-05,
+        "target_error_lsb": 21.60868157937352,
+        "cm_V": 0.7794840515596178,
+        "cm_error_mV": 22.629051559617697
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.0010636599524228574,
+        "target_error_lsb": 22.861484739101254,
+        "cm_V": 0.7800274264787153,
+        "cm_error_mV": 23.172426478715202
+      },
+      "handoff_at_low": {
+        "diff_V": 0.001768245526386103,
+        "target_error_lsb": 23.76335427377421,
+        "cm_V": 0.8340606816394425,
+        "cm_error_mV": 77.20568163944242
+      },
+      "handoff_at_main": {
+        "diff_V": 0.0014471370599659084,
+        "target_error_lsb": 23.35233543675636,
+        "cm_V": 0.835864200300499,
+        "cm_error_mV": 79.00920030049896
+      },
+      "sampled_dac": {
+        "diff_V": 0.0017855562748614329,
+        "target_error_lsb": 23.78551203182263,
+        "cm_V": 0.8486087039284838,
+        "cm_error_mV": 91.7537039284837
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 9,
+      "target_code": 1,
+      "target_diff_V": -0.048828125,
+      "intended_edges_s": [
+        5.1808571428571425e-09,
+        5.197857142857143e-09,
+        5.2078571428571426e-09
+      ],
+      "measured_edges_s": [
+        5.1808571428571425e-09,
+        5.197857142857142e-09,
+        5.2078571428571426e-09
+      ],
+      "edge_error_ps": [
+        0.0,
+        -8.271806125530277e-13,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": -0.048828125,
+        "target_error_lsb": 0.0,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": -0.032504731293928946,
+        "target_error_lsb": 20.89394394377095,
+        "cm_V": 0.7563404319662084,
+        "cm_error_mV": -0.5145680337916847
+      },
+      "primary_hold_at_master": {
+        "diff_V": -0.023031906606575614,
+        "target_error_lsb": 33.019159543583214,
+        "cm_V": 0.7559795851483868,
+        "cm_error_mV": -0.8754148516132432
+      },
+      "primary_hold_at_low": {
+        "diff_V": -0.028097330595657444,
+        "target_error_lsb": 26.535416837558472,
+        "cm_V": 0.7796253813613201,
+        "cm_error_mV": 22.770381361320034
+      },
+      "primary_hold_at_main": {
+        "diff_V": -0.02818433595894898,
+        "target_error_lsb": 26.424049972545305,
+        "cm_V": 0.7801663204727467,
+        "cm_error_mV": 23.311320472746644
+      },
+      "handoff_at_low": {
+        "diff_V": -0.006842216017354796,
+        "target_error_lsb": 53.74196349778586,
+        "cm_V": 0.8340496911787534,
+        "cm_error_mV": 77.19469117875333
+      },
+      "handoff_at_main": {
+        "diff_V": -0.009691342964419203,
+        "target_error_lsb": 50.09508100554342,
+        "cm_V": 0.8358628214509602,
+        "cm_error_mV": 79.0078214509602
+      },
+      "sampled_dac": {
+        "diff_V": -0.007932730104695751,
+        "target_error_lsb": 52.34610546598944,
+        "cm_V": 0.848597108937378,
+        "cm_error_mV": 91.74210893737799
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 10,
+      "target_code": 126,
+      "target_diff_V": 0.048828125,
+      "intended_edges_s": [
+        5.7522857142857145e-09,
+        5.769285714285715e-09,
+        5.7792857142857145e-09
+      ],
+      "measured_edges_s": [
+        5.7522857142857145e-09,
+        5.769285714285714e-09,
+        5.7792857142857145e-09
+      ],
+      "edge_error_ps": [
+        0.0,
+        -8.271806125530277e-13,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": 0.048828125,
+        "target_error_lsb": 0.0,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.04079454059204879,
+        "target_error_lsb": -10.28298804217755,
+        "cm_V": 0.7563710501011096,
+        "cm_error_mV": -0.4839498988904456
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.036620031217198035,
+        "target_error_lsb": -15.626360041986516,
+        "cm_V": 0.7560561988960199,
+        "cm_error_mV": -0.7988011039801179
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.03912067485405257,
+        "target_error_lsb": -12.425536186812707,
+        "cm_V": 0.7796261404898222,
+        "cm_error_mV": 22.771140489822095
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.04010617991366938,
+        "target_error_lsb": -11.164089710503191,
+        "cm_V": 0.780169014009447,
+        "cm_error_mV": 23.314014009446993
+      },
+      "handoff_at_low": {
+        "diff_V": 0.01231829453393174,
+        "target_error_lsb": -46.73258299656737,
+        "cm_V": 0.8340048499849687,
+        "cm_error_mV": 77.14984998496865
+      },
+      "handoff_at_main": {
+        "diff_V": 0.015665582364301933,
+        "target_error_lsb": -42.448054573693526,
+        "cm_V": 0.8357840481820542,
+        "cm_error_mV": 78.92904818205415
+      },
+      "sampled_dac": {
+        "diff_V": 0.013861329242032872,
+        "target_error_lsb": -44.757498570197924,
+        "cm_V": 0.8485939335752941,
+        "cm_error_mV": 91.73893357529406
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    },
+    {
+      "conversion": 11,
+      "target_code": 64,
+      "target_diff_V": 0.000390625,
+      "intended_edges_s": [
+        6.323714285714286e-09,
+        6.340714285714286e-09,
+        6.350714285714286e-09
+      ],
+      "measured_edges_s": [
+        6.323714285714286e-09,
+        6.340714285714285e-09,
+        6.350714285714286e-09
+      ],
+      "edge_error_ps": [
+        0.0,
+        -8.271806125530277e-13,
+        0.0
+      ],
+      "source_at_master": {
+        "diff_V": 0.0003906250000000888,
+        "target_error_lsb": 1.136590821460004e-13,
+        "cm_V": 0.756855,
+        "cm_error_mV": 0.0
+      },
+      "bus_at_master": {
+        "diff_V": 0.0008851381668988356,
+        "target_error_lsb": 0.6329768536305095,
+        "cm_V": 0.7563809328799774,
+        "cm_error_mV": -0.4740671200226254
+      },
+      "primary_hold_at_master": {
+        "diff_V": 0.0008834098561864012,
+        "target_error_lsb": 0.6307646159185935,
+        "cm_V": 0.7560171972737979,
+        "cm_error_mV": -0.8378027262021526
+      },
+      "primary_hold_at_low": {
+        "diff_V": 0.0010300716805787813,
+        "target_error_lsb": 0.8184917511408399,
+        "cm_V": 0.7794963775319512,
+        "cm_error_mV": 22.641377531951168
+      },
+      "primary_hold_at_main": {
+        "diff_V": 0.0009718170243958602,
+        "target_error_lsb": 0.7439257912267009,
+        "cm_V": 0.7800374271963131,
+        "cm_error_mV": 23.18242719631303
+      },
+      "handoff_at_low": {
+        "diff_V": 0.0032572879493220075,
+        "target_error_lsb": 3.6693285751321696,
+        "cm_V": 0.8341468880335504,
+        "cm_error_mV": 77.29188803355036
+      },
+      "handoff_at_main": {
+        "diff_V": 0.0025195190878378737,
+        "target_error_lsb": 2.7249844324324783,
+        "cm_V": 0.8358979230039902,
+        "cm_error_mV": 79.04292300399018
+      },
+      "sampled_dac": {
+        "diff_V": 0.0031711329934650534,
+        "target_error_lsb": 3.5590502316352683,
+        "cm_V": 0.848709265127074,
+        "cm_error_mV": 91.85426512707396
+      },
+      "edges_pass": true,
+      "source_target_pass": true,
+      "handoff_diff_pass": false,
+      "handoff_cm_pass": false
+    }
+  ],
+  "clock_train": {
+    "expected_count": 763,
+    "measured_count": 763,
+    "peak_edge_error_ps": 1.6543612251060553e-12,
+    "min_interval_ps": 8.92857142856938,
+    "max_interval_ps": 8.928571428573518,
+    "first_edge_s": 3.8e-11,
+    "actual_clock_train_pass": true,
+    "bank_order_errors": 0,
+    "outliers": []
+  },
+  "checks": {
+    "edges_pass": true,
+    "source_target_pass": true,
+    "handoff_diff_pass": false,
+    "handoff_cm_pass": false,
+    "primary_clock_train": true,
+    "original_slice_code_gates": false
+  },
+  "stage_case_pass": false,
+  "full_112gs_adc_pass": null
+}

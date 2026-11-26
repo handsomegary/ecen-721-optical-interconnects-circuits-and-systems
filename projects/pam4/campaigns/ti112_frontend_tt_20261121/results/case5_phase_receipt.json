@@ -1,0 +1,494 @@
+{
+  "schema": "pam4_ti112_frontend_tt_20261121",
+  "case_index": 5,
+  "portable_sha256": "517bb9ad62eca8c8df65e467debee05b14b3b8b7b844cff54d2791828c4015e1",
+  "approval_sha256": "3bd105bcea9ea628c812031dee05c180d6cda0ecdecc459e8896665a349b1ee2",
+  "winner_sha256": "b1e9069c95dfaccf4b7b55ac02bd58614ed1a4f7a17ee8307a69acdc1bdd3b0a",
+  "job_id": "769923",
+  "array_id": "769923",
+  "transient_sha256": "78fcf8c2e762e1ff8f6b53b108d0017f00ed0c8c624b6d052cb39431fe3220f1",
+  "scoring": {
+    "schema": "pam4_sar7_campaign_scoring_v1",
+    "mode": "full",
+    "decision_rail_levels_V": [
+      0.18000000000000002,
+      0.7200000000000001
+    ],
+    "counts": {
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "resolved_raw_trials": 78,
+      "available_comparator_codes": 6,
+      "available_registered_codes": 12,
+      "comparator_registered_agreements": 6,
+      "wrong_comparator_codes": 6,
+      "maximum_abs_comparator_code_error": 49,
+      "valid_physical_read_windows": 12,
+      "valid_common_mode_frames": 12,
+      "valid_local_raw_resets": null
+    },
+    "codes": [
+      {
+        "conversion": 0,
+        "expected_code": 64,
+        "comparator_code": 96,
+        "registered_565_code": 96,
+        "comparator_registered_agreement": true,
+        "comparator_error": 32,
+        "registered_error": 32
+      },
+      {
+        "conversion": 1,
+        "expected_code": 0,
+        "comparator_code": null,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": 64
+      },
+      {
+        "conversion": 2,
+        "expected_code": 127,
+        "comparator_code": 78,
+        "registered_565_code": 78,
+        "comparator_registered_agreement": true,
+        "comparator_error": -49,
+        "registered_error": -49
+      },
+      {
+        "conversion": 3,
+        "expected_code": 31,
+        "comparator_code": 64,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": true,
+        "comparator_error": 33,
+        "registered_error": 33
+      },
+      {
+        "conversion": 4,
+        "expected_code": 96,
+        "comparator_code": null,
+        "registered_565_code": 66,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": -30
+      },
+      {
+        "conversion": 5,
+        "expected_code": 63,
+        "comparator_code": null,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": 1
+      },
+      {
+        "conversion": 6,
+        "expected_code": 65,
+        "comparator_code": 64,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": true,
+        "comparator_error": -1,
+        "registered_error": -1
+      },
+      {
+        "conversion": 7,
+        "expected_code": 85,
+        "comparator_code": 64,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": true,
+        "comparator_error": -21,
+        "registered_error": -21
+      },
+      {
+        "conversion": 8,
+        "expected_code": 42,
+        "comparator_code": 64,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": true,
+        "comparator_error": 22,
+        "registered_error": 22
+      },
+      {
+        "conversion": 9,
+        "expected_code": 1,
+        "comparator_code": null,
+        "registered_565_code": 64,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": 63
+      },
+      {
+        "conversion": 10,
+        "expected_code": 126,
+        "comparator_code": null,
+        "registered_565_code": 78,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": -48
+      },
+      {
+        "conversion": 11,
+        "expected_code": 64,
+        "comparator_code": null,
+        "registered_565_code": 66,
+        "comparator_registered_agreement": false,
+        "comparator_error": null,
+        "registered_error": 2
+      }
+    ],
+    "raw_decisions": [
+      {
+        "conversion": 0,
+        "bits_msb_to_lsb": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 1,
+        "bits_msb_to_lsb": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 2,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "conversion": 3,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 4,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          null,
+          1,
+          0
+        ]
+      },
+      {
+        "conversion": 5,
+        "bits_msb_to_lsb": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 6,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 7,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 8,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 9,
+        "bits_msb_to_lsb": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "conversion": 10,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          null
+        ]
+      },
+      {
+        "conversion": 11,
+        "bits_msb_to_lsb": [
+          1,
+          0,
+          0,
+          0,
+          null,
+          1,
+          0
+        ]
+      }
+    ],
+    "common_mode_records": [
+      {
+        "conversion": 0,
+        "active_last_read_change_mV": -4.925389612484898,
+        "readout_565_change_mV": -0.9401878333106239,
+        "valid": true
+      },
+      {
+        "conversion": 1,
+        "active_last_read_change_mV": -4.9903761924725565,
+        "readout_565_change_mV": -4.87238179352012,
+        "valid": true
+      },
+      {
+        "conversion": 2,
+        "active_last_read_change_mV": -5.027270586740573,
+        "readout_565_change_mV": -2.372956329940168,
+        "valid": true
+      },
+      {
+        "conversion": 3,
+        "active_last_read_change_mV": -5.013732062413179,
+        "readout_565_change_mV": -4.895061727197114,
+        "valid": true
+      },
+      {
+        "conversion": 4,
+        "active_last_read_change_mV": -5.033455559808608,
+        "readout_565_change_mV": -4.510081105594033,
+        "valid": true
+      },
+      {
+        "conversion": 5,
+        "active_last_read_change_mV": -5.011426702213662,
+        "readout_565_change_mV": -4.893291447855663,
+        "valid": true
+      },
+      {
+        "conversion": 6,
+        "active_last_read_change_mV": -5.020272462737063,
+        "readout_565_change_mV": -4.898156122392083,
+        "valid": true
+      },
+      {
+        "conversion": 7,
+        "active_last_read_change_mV": -5.028249943312413,
+        "readout_565_change_mV": -4.908004494073248,
+        "valid": true
+      },
+      {
+        "conversion": 8,
+        "active_last_read_change_mV": -5.029271758598464,
+        "readout_565_change_mV": -4.896938667240391,
+        "valid": true
+      },
+      {
+        "conversion": 9,
+        "active_last_read_change_mV": -5.013897789073241,
+        "readout_565_change_mV": -4.897250502717609,
+        "valid": true
+      },
+      {
+        "conversion": 10,
+        "active_last_read_change_mV": -5.011584936750468,
+        "readout_565_change_mV": -2.3979394931961107,
+        "valid": true
+      },
+      {
+        "conversion": 11,
+        "active_last_read_change_mV": -5.025918754933523,
+        "readout_565_change_mV": -4.503000306807392,
+        "valid": true
+      }
+    ],
+    "physical_read_windows": [
+      {
+        "conversion": 0,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 1,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 2,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 3,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 4,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 5,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 6,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 7,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 8,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 9,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 10,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      },
+      {
+        "conversion": 11,
+        "reset_V": 0.0,
+        "track_V": 0.0,
+        "conv_V": 0.0,
+        "minimum_original_clock_V": 0.9,
+        "valid": true
+      }
+    ],
+    "local_reset_records": [],
+    "formal_full_tt_screen_applicable": true,
+    "local_interlock_verified": false,
+    "gate": {
+      "passed": false,
+      "local_fixture_pass": null,
+      "full_tt_pass": false,
+      "checks": {
+        "all_original_raw_bits_resolved": false,
+        "all_comparator_registered_codes_agree": false,
+        "maximum_abs_code_error_at_most_1": false,
+        "wrong_code_limit": false,
+        "all_original_physical_read_windows_valid": true,
+        "all_active_and_readout_common_modes_within_10mV": true
+      },
+      "failed_checks": [
+        "all_original_raw_bits_resolved",
+        "all_comparator_registered_codes_agree",
+        "maximum_abs_code_error_at_most_1",
+        "wrong_code_limit"
+      ]
+    },
+    "limitations": [
+      "Local10-code70-bit success is not a complete12-code84-bit TT pass.",
+      "Raw20/80 rails at original deadlines are authoritative; internal or late rails cannot rescue unresolved bits.",
+      "Sample error and earlier-prefix errors are not independently relaxed or calibrated by this scorer.",
+      "The caller must prove immutable run/job/build/RAW provenance in addition to this pure scoring/interlock.",
+      "A deterministic TT short screen does not establish PVT, mismatch yield, DNL/INL, or BER."
+    ],
+    "evaluation_authority": "pam4_ti112_frontend_tt_20261121",
+    "scoring_source_sha256": "3ebf20d699e4e3c9c0c3320b820553f3edcba7fb2eaaeeb1a2a6d71a24b9e866",
+    "scoring_body_sha256": "5b24d972d1e2c28ff44b2f4cc460b15a1a3b10bae101f9fcd946822f3a30fedc"
+  },
+  "stage_case_pass": false,
+  "full_112gs_adc_pass": null,
+  "measurements_sha256": "de80a17c26c888c71edd9e1ca5deaf60170a5a950475568dc10bed123c2d1899"
+}

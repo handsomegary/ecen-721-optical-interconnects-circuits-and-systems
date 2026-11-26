@@ -1,0 +1,47 @@
+{
+  "schema": "sar7_b0_balanced_tt_20261121",
+  "source_result_sha256": "45e09ca1c1abb8b2737f972a9f5475c18fd6912d99c6e0490d758f6ce0d7a230",
+  "source_margin_summary_sha256": "3a58eb73ea03570ba4987a9298dfc2ea894014a304a5c5875289ff82edc3b244",
+  "prior_final_report_sha256": "d74e5a4e8b097863d354cff7946f692af65dd85e22f38c395cab02b81914ca53",
+  "prior_package_manifest_sha256": "f6179ea3d38cfc04c17bd2099701184885ef5a5849c2c899581ddb411f868f95",
+  "until_full_tt_pass_authorization_sha256": "a7f8022e2350693eaef00d808fb89a1877465c4c079936cf38b96f7e5e94330b",
+  "scope": "Five single-slice b0 drain load splits with 10 aF total, original 1.75 GS/s full physical 12-code TT gate",
+  "goal_end": "first verified original physical full TT pass on either account",
+  "execution_account": "second",
+  "qos": "olympus-academic",
+  "maximum_concurrent_cpus": 5,
+  "cpus_per_task": 1,
+  "minutes_per_job": 30,
+  "solver_timeout_seconds": 900,
+  "batch_ends_utc": "2026-11-24T21:00:00Z",
+  "maximum_solver_runs": 5,
+  "portable_sha256": {
+    "0": "8f3e3d6503357b899382a07ba0cc8c0e0e3cbbce680d247fe71463ff5d61d026",
+    "1": "362d9a7cadd2b017c4849bca36a776ffd93f2234d95b9395bc278b9ff7da8084",
+    "2": "5defaec8e16cf8ab83727b7824b68aa82275ce07d0470b4ee8b9d3b1832406aa",
+    "3": "c31b89fd50406dbff7e9b5a97167b3a42d981f87209886cf5d8cbf7a7f68cf6e",
+    "4": "87fb22c8cbafcf98c094d79252a1743f5c272e9dc08ae164e28e8a7e4514d43c"
+  },
+  "loads_aF": [
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      2,
+      8
+    ]
+  ]
+}

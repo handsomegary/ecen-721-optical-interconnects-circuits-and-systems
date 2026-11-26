@@ -1,0 +1,30 @@
+{
+  "inventory": [
+    {
+      "path": "raw/logFile",
+      "bytes": 694,
+      "sha256": "75fa1b4f8c98cdbb605b5da8471176aed71f215d58a47ba869148919d4fb51f6",
+      "mtime_ns": 1795302589849047000,
+      "inode": 1442043000,
+      "device": 55
+    },
+    {
+      "path": "raw/tranResponse.tran.tran",
+      "bytes": 132705824,
+      "sha256": "6d30a15511b4550648136497972152f8d1156fe2b803ca22e7459e6bfaa63dcf",
+      "mtime_ns": 1795302589818168000,
+      "inode": 1311425384,
+      "device": 55
+    }
+  ],
+  "output_sha256": {
+    "bench.scs": "e30bb34d56d50fae7300e04512e12b6839c3cb86b83c31b229a5bec77a843164",
+    "case.json": "a105e8fee5598beee08d1300d01f06d8e6d29143cc92d2348711f09509a6e434",
+    "execution_intent.json": "65d8320cc29711fdad0db750499dbb4282a5a1d2c5385b1e134aeee8a7ecc76e",
+    "run_status.json": "615070f47f10fc1129e78f777828c4f415bb857c80a3e0de133432407c4ae937",
+    "spectre.log": "f3a71f70c50343b6db455a3629a0500755642a5b5aef20c0ed1afa3d36cc7e21",
+    "runner_stdout.log": "00d312dea7fbecba1aac67b9237d79e1ec2aa8270e7f6121df97f01efcc88aeb",
+    "measurements.json": "b2a3d89d5f9dfa02c685d49ee0383be6139fc3604b06d614e50cb290e4310816",
+    "phase_receipt.json": "665686a9522d4483f6704cfc6be0f4f2fe87564a29de5104bda67523db67d749"
+  }
+}

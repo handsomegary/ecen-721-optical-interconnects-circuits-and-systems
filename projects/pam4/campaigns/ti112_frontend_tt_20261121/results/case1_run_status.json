@@ -1,0 +1,58 @@
+{
+  "format": "pam4_ti112_frontend_tt_20261121",
+  "case_id": "ti112_1",
+  "case_sha256": "201d27d78e722cfa8227c0a8b43649f8a0fd98ad95ffc997a5a0bcf9dcd9f89a",
+  "design_source_sha256": "4817829448ea973d2d567100ac73dbe3cb93633151c83d83922d8f98ba6ab3d1",
+  "actual_argv": [
+    "/opt/coe/cadence/SPECTRE/tools.lnx86/bin/spectre",
+    "-64",
+    "+mt=1",
+    "bench.scs",
+    "-format",
+    "psfascii",
+    "-raw",
+    "raw",
+    "+log",
+    "spectre.log",
+    "+lqtimeout",
+    "30"
+  ],
+  "started_utc": "2026-11-21T22:38:09.879975+00:00",
+  "cpus_allocated": 1,
+  "requested_threads": 1,
+  "simulator_build": "23.1.0.722.isr15",
+  "input_deck_sha256_before": "b1e73f1624e577cd3426b3fa46a038a9cb479aa566b58051bf4af87f0dd7eedd",
+  "SPECTRE_DEFAULTS": "-E",
+  "slurm_job_id": "769925",
+  "solver_hostname": "<compute-node>",
+  "solver_mode": "classic",
+  "max_solver_file_bytes": 536870912,
+  "exit_code": 0,
+  "finished_utc": "2026-11-21T23:09:54.639538+00:00",
+  "spectre_wall_seconds": 1904.7596006318927,
+  "child_peak_rss_KiB_after_solver": 270216,
+  "input_deck_sha256_after": "b1e73f1624e577cd3426b3fa46a038a9cb479aa566b58051bf4af87f0dd7eedd",
+  "explicit_effective_threads": null,
+  "classic_no_acceleration_banner": true,
+  "solver_completion_errors": 0,
+  "spectre_log_sha256": "5e8b2204899aab702314d6a28a584ce6e395234a68539a96b88672f73e1247ec",
+  "raw_inventory": [
+    {
+      "path": "raw/logFile",
+      "bytes": 694,
+      "sha256": "75fa1b4f8c98cdbb605b5da8471176aed71f215d58a47ba869148919d4fb51f6",
+      "mtime_ns": 1795302594592721000,
+      "inode": 1438746433,
+      "device": 55
+    },
+    {
+      "path": "raw/tranResponse.tran.tran",
+      "bytes": 132706688,
+      "sha256": "1b4d97f3f8556d36993dc0f3de5c22c50d2f93d9f01b1b6e72629dd56fae681d",
+      "mtime_ns": 1795302594561220000,
+      "inode": 1461480758,
+      "device": 55
+    }
+  ],
+  "status": "spectre_completed"
+}

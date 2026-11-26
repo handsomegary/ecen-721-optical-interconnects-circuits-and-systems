@@ -1,0 +1,164 @@
+{
+  "schema": "pam4_ti112_frontend_tt_20261121",
+  "authorization_source": "20261121T1621_user_enter_112gs_integration.md",
+  "authorization_source_sha256": "1749001f214fc0b2c4e667c1c7ed3e35c9cf09ae1bb58f1aee2ad07d2d9271c6",
+  "source_phase_sha256": "b1e9069c95dfaccf4b7b55ac02bd58614ed1a4f7a17ee8307a69acdc1bdd3b0a",
+  "source_success_sha256": "2eaa3f2a41e16d3426fe1aa7ba01a4889a04e8101355026f1d35269febc9a398",
+  "source_slice_sha256": "c31b89fd50406dbff7e9b5a97167b3a42d981f87209886cf5d8cbf7a7f68cf6e",
+  "parent_manifest_sha256": "8536536f9d049baaf03e5f119ae344183709f9599f068d7534d344530f8de644",
+  "source_r5_sha256": "c9f576a9dbfb1afd6f8fdcb39a52039329231c3696bed01368c335c49b35e6d3",
+  "stage": "rank-one hold and loaded rank-two interface to one active SAR7",
+  "corner": "tt",
+  "interleave": {
+    "banks": 8,
+    "branches_per_bank": 8,
+    "gsps": 112,
+    "active_physical_slices_in_this_batch": 1,
+    "switched_proxy_branches": 63
+  },
+  "execution_account": "second",
+  "qos": "olympus-academic",
+  "maximum_solver_runs": 12,
+  "maximum_concurrent_cpus": 6,
+  "cpus_per_task": 1,
+  "gib_per_task": 8,
+  "minutes_per_lane": 180,
+  "solver_timeout_seconds": 3600,
+  "raw_file_limit_bytes": 536870912,
+  "raw_case_limit_bytes": 629145600,
+  "batch_ends_utc": "2026-11-28T21:00:00Z",
+  "stage_criteria": {
+    "histories_per_fixed_hardware": 3,
+    "maximum_primary_and_secondary_clock_error_ps": 0.5,
+    "maximum_source_target_error_lsb": 0.05,
+    "maximum_handoff_error_lsb": 1,
+    "maximum_handoff_cm_error_mV": 10,
+    "original_six_slice_gates_required": true
+  },
+  "full_system_criteria": {
+    "physical_slices": 64,
+    "missing_or_duplicate_samples_allowed": 0,
+    "rate_error_percent_max": 0.1,
+    "aperture_skew_ps_max": 0.5,
+    "static_interior_missing_codes_allowed": 0,
+    "static_max_abs_DNL_LSB": 1,
+    "static_max_abs_INL_LSB": 1,
+    "coherent_record_length": 4096,
+    "input_dbfs": -1,
+    "sine_bins": [
+      43,
+      1847
+    ],
+    "minimum_sndr_db": [
+      32,
+      25
+    ],
+    "freeze_calibration_before_validation": true
+  },
+  "limits": {
+    "new_C2": false,
+    "PVT": false,
+    "C1_C2_long_runs": false,
+    "after_integration_requires_new_decision": true
+  },
+  "cases": [
+    {
+      "index": 0,
+      "stimulus": "plateau",
+      "source_ohm": 50,
+      "hold_fF": 5,
+      "hardware_group": "R50_C5"
+    },
+    {
+      "index": 1,
+      "stimulus": "alternate",
+      "source_ohm": 50,
+      "hold_fF": 5,
+      "hardware_group": "R50_C5"
+    },
+    {
+      "index": 2,
+      "stimulus": "multilevel",
+      "source_ohm": 50,
+      "hold_fF": 5,
+      "hardware_group": "R50_C5"
+    },
+    {
+      "index": 3,
+      "stimulus": "plateau",
+      "source_ohm": 50,
+      "hold_fF": 10,
+      "hardware_group": "R50_C10"
+    },
+    {
+      "index": 4,
+      "stimulus": "alternate",
+      "source_ohm": 50,
+      "hold_fF": 10,
+      "hardware_group": "R50_C10"
+    },
+    {
+      "index": 5,
+      "stimulus": "multilevel",
+      "source_ohm": 50,
+      "hold_fF": 10,
+      "hardware_group": "R50_C10"
+    },
+    {
+      "index": 6,
+      "stimulus": "plateau",
+      "source_ohm": 1,
+      "hold_fF": 5,
+      "hardware_group": "R1_C5"
+    },
+    {
+      "index": 7,
+      "stimulus": "alternate",
+      "source_ohm": 1,
+      "hold_fF": 5,
+      "hardware_group": "R1_C5"
+    },
+    {
+      "index": 8,
+      "stimulus": "multilevel",
+      "source_ohm": 1,
+      "hold_fF": 5,
+      "hardware_group": "R1_C5"
+    },
+    {
+      "index": 9,
+      "stimulus": "plateau",
+      "source_ohm": 1,
+      "hold_fF": 10,
+      "hardware_group": "R1_C10"
+    },
+    {
+      "index": 10,
+      "stimulus": "alternate",
+      "source_ohm": 1,
+      "hold_fF": 10,
+      "hardware_group": "R1_C10"
+    },
+    {
+      "index": 11,
+      "stimulus": "multilevel",
+      "source_ohm": 1,
+      "hold_fF": 10,
+      "hardware_group": "R1_C10"
+    }
+  ],
+  "portable_sha256": {
+    "0": "af590fe640fdc957ac8c940026083a3d6d9f10964b9e7e5948df5d07ef51fc05",
+    "1": "c5f01bbba26cc41ae72ad088859a4484416d8b1e418b710d6febe31c9f74c9a1",
+    "2": "e2c897285a19711b367fea38071b36478f65f2351084b0ff2efdb91e9fdf4736",
+    "3": "6de2191829802f8bd155989cf8642be58785b11a9d0513c6a9def15e62ec2118",
+    "4": "329d33d0d54090a2e0645ff0dc304bcb0cfc9ccd0463e704d913fb2c418e2026",
+    "5": "517bb9ad62eca8c8df65e467debee05b14b3b8b7b844cff54d2791828c4015e1",
+    "6": "07f20ba0aaa46ecfe2841c8e00011344eda5b3c204d5c771035f6d15b76eaf34",
+    "7": "95afdfa6f45e39f2f47255ca569deef4b4dafed40dfceab62bf8a8fd88586342",
+    "8": "fc26bd3adcd5368251ee029836a0daf78cc82473a5de05941611d1554f804adb",
+    "9": "1b8bca64db11d00c4935f4993e098b681ab86895986e3da3a335239877add035",
+    "10": "8db4a99101e9c7bcd9befc19062e6cf2f4f317d068cb401f456e924f5d435971",
+    "11": "89ae4982c97dbb7e6bd70c7efec8e646ed079146ef844bf645cff52494f667d7"
+  }
+}
