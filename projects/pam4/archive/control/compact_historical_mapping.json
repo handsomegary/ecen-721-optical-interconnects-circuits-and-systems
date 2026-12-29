@@ -1,0 +1,137 @@
+{
+  "PAM4_SAR7_CASE29_RETAINED_AUDIT_20261118": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_SAR7_CASE29_RETAINED_AUDIT_20261118_RESULTS/sar7_case29_retained_audit_summary.json",
+        "role": "retained_data_diagnostic",
+        "kind": "diagnostic"
+      }
+    ]
+  },
+  "PAM4_TI112_SAMPLER_BALANCE_TT_20261127": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_SAMPLER_BALANCE_TT_20261127_RESULTS/balance_report.json",
+        "role": "combined_observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_DRIVE_DEGEN_TT_20261128": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_DRIVE_DEGEN_TT_20261128_RESULTS/drive_degen_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_FANOUT_TT_20261128": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_FANOUT_TT_20261128_RESULTS/fanout_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_PRIMARY_TRACK_TT_20261128": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_PRIMARY_TRACK_TT_20261128_RESULTS/primary_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_RC_DEGEN_TT_20261128": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_RC_DEGEN_TT_20261128_RESULTS/rc_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_DIFF_SHUNT_TT_20261129": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_DIFF_SHUNT_TT_20261129_RESULTS/shunt_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_PRIMARY_DUMMY_TT_20261129": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_PRIMARY_DUMMY_TT_20261129_RESULTS/dummy_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_PRIMARY_EDGE_TT_20261129": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_PRIMARY_EDGE_TT_20261129_RESULTS/acquisition_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_PRIMARY_PHASE_TT_20261129": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_PRIMARY_PHASE_TT_20261129_RESULTS/acquisition_report.json",
+        "role": "observed_cases",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_ISO_RETRY_ACCT1_TT_20261201": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_ISO_RETRY_ACCT1_TT_20261201_RESULTS/retry_report.json",
+        "role": "retry_cases_only",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_SWITCH_TIMING_ACCT2_TT_20261203": {
+    "archive_status": "blocked",
+    "reports": [
+      {
+        "input": "PAM4_TI112_SWITCH_TIMING_ACCT2_TT_20261203_RESULTS/pair_variable_report.json",
+        "role": "variable_reference_only",
+        "kind": "case_report"
+      },
+      {
+        "input": "PAM4_TI112_SWITCH_TIMING_ACCT2_TT_20261203_RESULTS/pair_fixed_report.json",
+        "role": "fixed_reference_only",
+        "kind": "case_report"
+      }
+    ]
+  },
+  "PAM4_TI112_CML_CROSS44_ACCT2_TT_20261217": {
+    "archive_status": "reported",
+    "reports": [
+      {
+        "input": "PAM4_TI112_CML_CROSS44_ACCT2_TT_20261217_RESULTS/audit_857044/contrast.json",
+        "role": "retained_data_diagnostic",
+        "kind": "diagnostic"
+      }
+    ]
+  }
+}

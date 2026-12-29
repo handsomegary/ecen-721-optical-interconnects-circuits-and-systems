@@ -3,7 +3,7 @@
 Project #6 所有可辨識的 PAM4 實驗版本都在這裡：一個共用的內容定址原始碼庫、一份給程式讀的版本索引（`versions.json`）、一份給人讀的版本表（[VERSIONS.md](VERSIONS.md)），以及精簡結果紀錄。時間順序的工程敘述在 [../ITERATION_HISTORY.md](../ITERATION_HISTORY.md)。
 
 - 版本 234 個，其中 208 個 canonical（複本、回收、重新分析都指向它們的 canonical 版本），設計／實驗版本 187 個。
-- 去重後的原始碼與輸入物件 2182 個：1654 個存在 `source/<sha256>.<副檔名>`，528 個與 repo 既有 campaign 檔案完全相同，直接指向 `../campaigns/...`，不重複存放。精簡結果紀錄 107 份（`records/`）。
+- 去重後的原始碼與輸入物件 2182 個：1654 個存在 `source/<sha256>.<副檔名>`，528 個與 repo 既有 campaign 檔案完全相同，直接指向 `../campaigns/...`，不重複存放。精簡結果紀錄 120 份（`records/`）。
 - 沒有任何可公開原始碼的版本 8 個；它們仍有 ID、狀態與缺口說明。
 - 家族：C0/C1/C2 4、P/N deskew 47、SAR7 43、TI112 139、other PAM4 1。
 
@@ -22,6 +22,20 @@ python control/archive.py materialize PAM4_TI112_CML_BITFORK_ACCT2_TT_20261218 .
 
 `materialize` 會把該版本的檔案以原始相對路徑寫到新資料夾；同一路徑有多個內容時，第一個用原檔名，其餘加 `.variantN`。
 
+## 歷史案例精簡紀錄的重現方式
+
+13 個早期版本（SAR7 1 個、TI112 12 個）的精簡紀錄由 `control/compact_historical.py` 依 `control/compact_historical_mapping.json` 從 14 份原始結果報告產生：只保留版本狀態、案例與硬體分組的判定欄位與純量量測，排除路徑、帳號、主機、job、雜湊、模型、網表與波形欄位；每份紀錄另記來源報告檔名與其 SHA-256。
+
+```sh
+python control/compact_historical.py --inputs <授權的結果資料夾> --mapping control/compact_historical_mapping.json --output <新資料夾>
+```
+
+產生的檔案應與 `records/` 中同名檔逐位元組相同，SHA-256 與 `versions.json` 的 `records` 一致（原始報告不在 repo）。
+
+- 11 份案例報告共 854 個觀察案例（SAMPLER_BALANCE 216、ISO_RETRY 62 個重試案例、其餘 8 個版本各 72）。
+- SWITCH_TIMING 仍是 blocked：紀錄裡的 144 列（variable 72、fixed 72）只是參考組，不是 SWITCH_TIMING 的實際結果。
+- SAR7 CASE29 與 CROSS44 是保留資料的診斷紀錄，不是通過／失敗判定。
+
 ## 依設計問題分組
 
 | 問題 | 版本數 | canonical | 有原始碼 | 有精簡紀錄 | 重點 |
@@ -30,12 +44,12 @@ python control/archive.py materialize PAM4_TI112_CML_BITFORK_ACCT2_TT_20261218 .
 | PN2 P/N skew system validation (C0/C1/C2) | 5 | 5 | 5 | 0 | 系統驗證：C0 固定碼（兩個方向都減少錯誤）→ C1 seed 1001（P −125/−173、N −278/−224）→ C2 95/95（19/19 新 seed 兩輸出都改善，p = 1.9×10⁻⁶）。只有 TT。 |
 | S1 SAR7 static accuracy (CDAC, reference, offset) | 10 | 9 | 8 | 2 | 靜態精度：CDAC 跨度 107/119 對 127 LSB → Vref trim（錯碼 10→7、max 7→2 LSB）→ CDAC 修正（6/12、max 2）→ offset 匹配負載（max 1、sum 6）。 |
 | S2 SAR7 comparator front-end (CML sense, isolation) | 6 | 5 | 6 | 0 | 比較器前級：原生 r5 CML 感測增益 0.033，補上源極退化後 0.588；理想隔離使共模下垂 −110→−4 mV。 |
-| S3 SAR7 1.75 GS/s timing, drive, decode, input history | 21 | 19 | 21 | 7 | 1.75 GS/s：CDAC 21 ps 未建立、b0 讀出翻轉、b1 未決；read-overlap、比較窗、b2 局部驅動、accept gap 都停在 7 錯／max 1 或 2 LSB。 |
+| S3 SAR7 1.75 GS/s timing, drive, decode, input history | 21 | 19 | 21 | 8 | 1.75 GS/s：CDAC 21 ps 未建立、b0 讀出翻轉、b1 未決；read-overlap、比較窗、b2 局部驅動、accept gap 都停在 7 錯／max 1 或 2 LSB。 |
 | S4 SAR7 full 12-code TT validation | 6 | 6 | 6 | 1 | 完整 12 碼 TT：b0 比較器汲極 8/2 aF 等總負載組合通過，錯碼 5/12、max 1 LSB（769735）。 |
-| T1 TI112 8x8 loaded front-end and CML handoff | 32 | 31 | 30 | 8 | 8×8 全負載前端：CML→SAR 交接增益約 0.4、共模 +80 mV；驅動、退化、分組、旁路、虛設、並聯、斜坡都 0 組通過（最佳約 12.6 LSB）。 |
-| T2 TI112 primary sampler and secondary handoff | 26 | 24 | 26 | 17 | 主取樣與次級交接：常關交叉支路減少約 1 LSB 漂移；MAIN／LOW 開關各自的孔徑與共模效應；EARLY_OFF 消除讀出共模失敗。 |
+| T1 TI112 8x8 loaded front-end and CML handoff | 32 | 31 | 30 | 18 | 8×8 全負載前端：CML→SAR 交接增益約 0.4、共模 +80 mV；驅動、退化、分組、旁路、虛設、並聯、斜坡都 0 組通過（最佳約 12.6 LSB）。 |
+| T2 TI112 primary sampler and secondary handoff | 26 | 24 | 26 | 18 | 主取樣與次級交接：常關交叉支路減少約 1 LSB 漂移；MAIN／LOW 開關各自的孔徑與共模效應；EARLY_OFF 消除讀出共模失敗。 |
 | T3 TI112 SAR decisions in the interleaved context | 25 | 25 | 25 | 24 | SAR 判碼：b1／b2／b3 修正 0；ZERO_HISTORY、REFERENCE_SPAN、PRECHARGE、TRIM、UNMASK、CLEAR 各有新退步；RESTORE 首次有案通過全項；MIDPOINT 首次出現三歷史全過的家族。 |
-| T4 TI112 lane-0 bank-0 sampler and b0 readout | 56 | 48 | 56 | 34 | 第 0 路 bank 0：UBARE／GUBARE 隔離、B0BIAS 6/6、COARSE 6/6、REGALLOC 6/6（診斷候選）；實體傳輸閘與實際回路都失敗；BITFORK 858007 5 fF 三歷史全過（診斷候選）；LOADRETURN 已求解待回收。 |
+| T4 TI112 lane-0 bank-0 sampler and b0 readout | 56 | 48 | 56 | 35 | 第 0 路 bank 0：UBARE／GUBARE 隔離、B0BIAS 6/6、COARSE 6/6、REGALLOC 6/6（診斷候選）；實體傳輸閘與實際回路都失敗；BITFORK 858007 5 fF 三歷史全過（診斷候選）；LOADRETURN 已求解待回收。 |
 
 每一列的完整版本清單、狀態與結論在 [VERSIONS.md](VERSIONS.md)。
 

@@ -5,7 +5,7 @@
   "canonical_versions": 208,
   "design_or_experiment_versions": 187,
   "source_objects": 2182,
-  "records": 107,
+  "records": 120,
   "versions_without_files": 8,
   "held_items": 1,
   "aliased_source_objects": 3,
@@ -27621,7 +27621,13 @@
    "decision": "INCONCLUSIVE diagnostic: conv7 b1 & conv5 b6 = latch separates before current-trial bottom plate settles (pre-trial sense sign); conv8 b0 held +1.1 before prev-b1 CM-dominant transition (20.5/23.3 mV, diff -2.9 mV), sense flips + at 4.3ps before x/y sep; conv4 b5, conv6/9 b0 static",
    "referenced_versions": [],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_sar7_case29_retained_audit_20261118.json",
+     "sha256": "ac2b988348505c076d371a06293745e40b0be56b09ead78bfa2c67760a646efb",
+     "bytes": 1489
+    }
+   ],
    "files": {
     "PLAN.json": [
      {
@@ -27660,7 +27666,7 @@
     ]
    },
    "evidence_gaps": [
-    "no compact result record published; see decision text"
+    "compact record is a retained-data diagnostic, not a pass/fail result"
    ],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
@@ -29100,7 +29106,13 @@
     "PAM4_TI112_HOLD_MEMORY_TT_20261126"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_sampler_balance_tt_20261127.json",
+     "sha256": "d44428b77248b48ce477b3d7884cfb0209192cbeb557dcd01a5a0b66316fc219",
+     "bytes": 803696
+    }
+   ],
    "files": {
     "skew.sbatch": [
      {
@@ -29173,9 +29185,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -29208,7 +29218,13 @@
     "PAM4_TI112_SAMPLER_BALANCE_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_drive_degen_tt_20261128.json",
+     "sha256": "908da9a8b385f4966a813457e2af6fdf135a764401368cb6deaf41f14dc73666",
+     "bytes": 259129
+    }
+   ],
    "files": {
     "compare_control.py": [
      {
@@ -29295,9 +29311,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -29321,7 +29335,13 @@
     "PAM4_TI112_LONG_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_fanout_tt_20261128.json",
+     "sha256": "2b957212251be01ade3951b878f8d8ee3688448020787b83ed3a5d2e0079df64",
+     "bytes": 300144
+    }
+   ],
    "files": {
     "compare_fanout.py": [
      {
@@ -29408,9 +29428,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -29443,7 +29461,13 @@
     "PAM4_TI112_SAMPLER_BALANCE_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_primary_track_tt_20261128.json",
+     "sha256": "64e3ef6bcb8b230620f24584774bf32942ce79561bb8786f3cd81b23ae21e94d",
+     "bytes": 265840
+    }
+   ],
    "files": {
     "compare_primary.py": [
      {
@@ -29530,9 +29554,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -29556,7 +29578,13 @@
     "PAM4_TI112_LONG_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_rc_degen_tt_20261128.json",
+     "sha256": "1844dc66d4fb454802f48a8470652547f98e4011bd7ebca05d62c78519074dc0",
+     "bytes": 273994
+    }
+   ],
    "files": {
     "compare_rc.py": [
      {
@@ -29643,9 +29671,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -29920,7 +29946,13 @@
     "PAM4_TI112_RC_DEGEN_TT_20261128"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_diff_shunt_tt_20261129.json",
+     "sha256": "4386a4bb41743fbdfc802dac35f2c6ea48f7b411298d13e40c8183eac6b14d84",
+     "bytes": 279685
+    }
+   ],
    "files": {
     "compare_shunt.py": [
      {
@@ -30007,9 +30039,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -30044,7 +30074,13 @@
     "PAM4_TI112_SAMPLER_BALANCE_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_primary_dummy_tt_20261129.json",
+     "sha256": "3b4dfeecf23efb5f7afa8d4d056482ac3a77c012ad746c123e089497876ce1c9",
+     "bytes": 271501
+    }
+   ],
    "files": {
     "compare_dummy.py": [
      {
@@ -30131,9 +30167,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -30169,7 +30203,13 @@
     "PAM4_TI112_SAMPLER_BALANCE_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_primary_edge_tt_20261129.json",
+     "sha256": "c595bc0f903f0f53ce769b9fecbcecad667bc8b2d734e6ac2aaa4b916595db92",
+     "bytes": 283030
+    }
+   ],
    "files": {
     "acquisition.sbatch": [
      {
@@ -30263,9 +30303,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -30301,7 +30339,13 @@
     "PAM4_TI112_SAMPLER_BALANCE_TT_20261127"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_primary_phase_tt_20261129.json",
+     "sha256": "16e390cb0df418e99dd63dcccfe8712cda028c5e2efe9dfd2d86e726832870f5",
+     "bytes": 283348
+    }
+   ],
    "files": {
     "acquisition.sbatch": [
      {
@@ -30395,9 +30439,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -30869,7 +30911,13 @@
     "PAM4_TI112_RC_DEGEN_TT_20261128"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_iso_retry_acct1_tt_20261201.json",
+     "sha256": "9e837348f073d7073b1c0674d033e7de8f5e73811940b7d7b59256231d464fa6",
+     "bytes": 277773
+    }
+   ],
    "files": {
     "reconcile_retry.py": [
      {
@@ -30935,9 +30983,7 @@
      }
     ]
    },
-   "evidence_gaps": [
-    "no compact result record published; see decision text"
-   ],
+   "evidence_gaps": [],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
     "Cadence Spectre classic (IC 23.1 setup)",
@@ -32620,7 +32666,13 @@
     "PAM4_TI112_SETTLING_ACCT2_TT_20261202"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_switch_timing_acct2_tt_20261203.json",
+     "sha256": "2ef3099192147aa8ce37d3e06e6c400fa699d56810b7b8c4775e2ebff50951ee",
+     "bytes": 581579
+    }
+   ],
    "files": {
     "compare_study.py": [
      {
@@ -32737,7 +32789,7 @@
    },
    "evidence_gaps": [
     "see decision: partial, blocked or missing cases",
-    "no compact result record published; see decision text"
+    "still blocked: the compact record holds only the 144 variable/fixed reference rows (72+72), not actual SWITCH_TIMING results"
    ],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
@@ -45052,7 +45104,13 @@
     "PAM4_TI112_SWITCH_SUPPORT_20261216"
    ],
    "repo_campaign": null,
-   "records": [],
+   "records": [
+    {
+     "ref": "records/pam4_ti112_cml_cross44_acct2_tt_20261217.json",
+     "sha256": "b117e8a57850dd3ba05bcd1ee9291344235dc473d6080b04b6786b3dc75b50fe",
+     "bytes": 1175
+    }
+   ],
    "files": {
     "bit_patch.py": [
      {
@@ -45306,7 +45364,7 @@
    },
    "evidence_gaps": [
     "see decision: partial, blocked or missing cases",
-    "no compact result record published; see decision text"
+    "compact record is a retained-data diagnostic (CROSS44 case 2 data kept), not a pass/fail result"
    ],
    "private_prerequisites": [
     "private 28 nm model kit (PAM4_PDK_ROOT)",
