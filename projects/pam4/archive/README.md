@@ -3,7 +3,7 @@
 Project #6 所有可辨識的 PAM4 實驗版本都在這裡：一個共用的內容定址原始碼庫、一份給程式讀的版本索引（`versions.json`）、一份給人讀的版本表（[VERSIONS.md](VERSIONS.md)），以及精簡結果紀錄。時間順序的工程敘述在 [../ITERATION_HISTORY.md](../ITERATION_HISTORY.md)。
 
 - 版本 234 個，其中 208 個 canonical（複本、回收、重新分析都指向它們的 canonical 版本），設計／實驗版本 187 個。
-- 去重後的原始碼與輸入物件 2179 個：1653 個存在 `source/<sha256>.<副檔名>`，526 個與 repo 既有 campaign 檔案完全相同，直接指向 `../campaigns/...`，不重複存放。精簡結果紀錄 107 份（`records/`）。
+- 去重後的原始碼與輸入物件 2182 個：1654 個存在 `source/<sha256>.<副檔名>`，528 個與 repo 既有 campaign 檔案完全相同，直接指向 `../campaigns/...`，不重複存放。精簡結果紀錄 107 份（`records/`）。
 - 沒有任何可公開原始碼的版本 8 個；它們仍有 ID、狀態與缺口說明。
 - 家族：C0/C1/C2 4、P/N deskew 47、SAR7 43、TI112 139、other PAM4 1。
 

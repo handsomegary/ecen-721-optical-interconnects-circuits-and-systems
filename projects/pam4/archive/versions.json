@@ -4,7 +4,7 @@
   "versions": 234,
   "canonical_versions": 208,
   "design_or_experiment_versions": 187,
-  "source_objects": 2179,
+  "source_objects": 2182,
   "records": 107,
   "versions_without_files": 8,
   "held_items": 1,
@@ -16,8 +16,8 @@
    "TI112": 139,
    "other PAM4": 1
   },
-  "source_objects_stored": 1653,
-  "source_objects_indexed_in_repo": 526,
+  "source_objects_stored": 1654,
+  "source_objects_indexed_in_repo": 528,
   "held_documentation_or_input_items": {
    "private term": 10,
    "run record or receipt": 5
@@ -1709,6 +1709,13 @@
       "sha256": "59012e5edf2eec93c8aeac6d2d02b7b23bcba19dd52d40bee4740fb968aeea31",
       "role": "source",
       "indexed_in_place": true
+     }
+    ],
+    "comp_plan.json": [
+     {
+      "ref": "source/01f61d85d07375353e1a22e832745383127c4e03735950db9c192793b9ffc041.json",
+      "sha256": "01f61d85d07375353e1a22e832745383127c4e03735950db9c192793b9ffc041",
+      "role": "input"
      }
     ]
    },
@@ -10981,6 +10988,14 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtap16_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -12162,6 +12177,14 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapc64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
@@ -13387,6 +13410,22 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapcm64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapcm64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -14376,6 +14415,14 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtap16_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
@@ -15497,6 +15544,14 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapmid_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -16422,6 +16477,14 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtap_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
@@ -17725,6 +17788,22 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
@@ -19110,6 +19189,22 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -20453,6 +20548,22 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -21506,6 +21617,14 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtaptrim_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
@@ -23389,6 +23508,22 @@
       "role": "documentation",
       "indexed_in_place": true
      }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
+      "indexed_in_place": true
+     }
     ]
    },
    "evidence_gaps": [],
@@ -24794,6 +24929,22 @@
       "ref": "../campaigns/pnskew_lp_endpoint_20261114/package/SER_PLAN_zh_TW.md",
       "sha256": "13fb9f04708714fe453b23335dcc3e38ceadf67dfcb4d3899986208a32fb41d7",
       "role": "documentation",
+      "indexed_in_place": true
+     }
+    ],
+    "global_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/global_plan.json",
+      "sha256": "b970f038807a740b8329fa95e006a82c1ac79faa168f8b7ccb9d54b56febd413",
+      "role": "input",
+      "indexed_in_place": true
+     }
+    ],
+    "gm_gmtap_common_plan.json": [
+     {
+      "ref": "../campaigns/pnskew_lp_gmtapsw64_20261114/package/gm_gmtap_common_plan.json",
+      "sha256": "7a6e5e48bc93e4b62b33562036c65d016c39e790e10f52f815912fbf2e09cbb6",
+      "role": "input",
       "indexed_in_place": true
      }
     ]
