@@ -1,0 +1,430 @@
+{
+ "arms": {
+  "BITFORK": {
+   "cases": {
+    "0": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "8637625e7dd9cf4e291f8a38f1bcf1e40ebd46c9fdd4cc9a36876a6c1c077144",
+      "phase_sha256": "32f8c62cfb288abfcdc82d1f47199d8d30e6a359bf98bb114edede9f62f79c97",
+      "portable_sha256": "7f4c66e3c6ed34e0774e727ea6d49b8c0b2865fc95c13d625aa0acbcfa322e93",
+      "retirement_sha256": "e03d62fe306a121fe3aed6c22e5a602f7b99a4ea0f1e32770240bd470ad79f4a"
+     }
+    },
+    "1": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "eeffba48b048eff44b1a8869150fb765be0e95b0bd726e4c42a4122b124de14a",
+      "phase_sha256": "f2164213944c3dfaf32950749ba2a32939b9fd4fb301cf4487cf2de517473b5b",
+      "portable_sha256": "720d6073136e7c793231f765bd7c5a9254bbd2ccbf29eff9f26135d16adc3c91",
+      "retirement_sha256": "aeec551c68c4f937766a12c1e467b8c418696f8c425a13c362fd000a1da3ac67"
+     }
+    },
+    "3": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "9f7360286b0d84cb80145630521b7aec9bdf507f38911b7f7a0b0b8d05472e79",
+      "phase_sha256": "66dc6c7cfd8b7752e800858e50a53f6971f013864631d77ee1261662f49ffab0",
+      "portable_sha256": "901b1a6c9f7eba9c394ea0d08ceda2336604b59c2ea770485c0a2b788bdaa92e",
+      "retirement_sha256": "9f7ad86a42bd3332a0f36d390434840b858d71790c8bebdecf0da934aa2f9936"
+     }
+    },
+    "4": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "eb24aa0131d96841f5ae144ce73669bbd0c8c9f1064f46f8dd7bcca2f129c828",
+      "phase_sha256": "3ff4ce2f1f31ba822bba33f60830fca3d17564f609f146516a7e2e16ec2a1ef9",
+      "portable_sha256": "ad9c9fc06c66627b5611826583662ed1072bcef55a433d2c98f0dea230b1b658",
+      "retirement_sha256": "d38da7acd34dec0e60856944571f8910b3841034cc831c643975c52ec151b9ec"
+     }
+    },
+    "5": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 0,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 0,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 6,
+      "wrong_registered_codes": 6
+     },
+     "sha256": {
+      "measurements_sha256": "1d5ef4e1381004279baf14114a2502134e3c753921632c3017f2f23477b5f064",
+      "phase_sha256": "dcad6a49cd811281c0dacccfca7418aea5e9279f83cc755c497b7647af033bb7",
+      "portable_sha256": "8dff2f7f276a955faa20823881a9a7f99bc0d0a85985e7ef88f3aef27003a59b",
+      "retirement_sha256": "bda4e418324ee4c63bf8413fb6f0a2488f84f416c6b8fd3caf9e36d6821115ef"
+     }
+    }
+   },
+   "job": "858007",
+   "missing_cases": [
+    2
+   ],
+   "observations_bytes": 389518,
+   "observations_sha256": "fb3ef5d45aa2bc5a4f2f33807efca07624a188b30d6242b36090b934540d867b",
+   "source": {
+    "approval_sha256": "fc03fa61e939b62a74dc82f3f7c36dc29027f8ab6d28b2d3589e95683b20e170",
+    "authorization_sha256": "b9ae166bacd29b3a8ed920d76bfd6ba8263d6641d586dbedffe6fba97e2af727",
+    "manifest_sha256": "5c401680464ee54cafdfedc2f3a418e9a994bc590dc135fc4b6f53e98271f6d6",
+    "submission_sha256": "66af48fd291749df09b459eac5178b8d6ca78afbf27b04afdeee0153c8f13be0"
+   }
+  },
+  "SLIMBUF": {
+   "cases": {
+    "0": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "6833044602d52404aae4ff8be3eef8d343c58c2618761a4518ad16044513e10f",
+      "phase_sha256": "7944b05c7049b2907ff8fb9d2994b18a01db4240b4f09e08ee996eaf41cb62fb",
+      "portable_sha256": "5267bbaa751a5fbdbe2fff8f586f02a73fd992c911441b9335615b10e3916f35",
+      "retirement_sha256": "67dc4d728be5e61b57d7f064e0dae064204d93364fe3be8118ee3d6c42c384f3"
+     }
+    },
+    "1": {
+     "budget": {
+      "available_comparator_codes": 10,
+      "available_registered_codes": 12,
+      "comparator_budget_left": null,
+      "comparator_registered_agreements": 10,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": false,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": false,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": false,
+       "maximum_abs_code_error_at_most_1": false,
+       "wrong_code_limit": false
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 82,
+      "stage_case_pass": false,
+      "wrong_comparator_codes": 4,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "42413497f7377152b81224d0b9ea63cf6f9fc62b8cc3c33b21e61a0e05e3dbb0",
+      "phase_sha256": "4f3ec58270dab20fa69c6ea1bfc94b93a77c2ee489ae7643f2de59e84332d036",
+      "portable_sha256": "a1106e30116fb2427104b49f96f618a9234c927f4397e63c0f7b010a3a508aaf",
+      "retirement_sha256": "a7e9cc50d0b393245fba9a52965d99f3d2e902b7486f09122e71e31cf0c1bb9d"
+     }
+    },
+    "3": {
+     "budget": {
+      "available_comparator_codes": 11,
+      "available_registered_codes": 12,
+      "comparator_budget_left": null,
+      "comparator_registered_agreements": 11,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": false,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": false,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": false,
+       "maximum_abs_code_error_at_most_1": false,
+       "wrong_code_limit": false
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 83,
+      "stage_case_pass": false,
+      "wrong_comparator_codes": 4,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "12d2de521c0b6a48ddf71f2f7d40d26ec7849be46cbb21e81d5e1acf509058ea",
+      "phase_sha256": "371278736ddfbfe63c170effee91a59a15ddba707c29f7beddc478bc7d527d40",
+      "portable_sha256": "1eb4f26cd6df1648832c20ff9c38b42376a5de39d737fc9f753a2f1594930b71",
+      "retirement_sha256": "c28cc8f408027733fdf1afc686caf92dcd46d240c725746fd5f6a51dbe4da6ca"
+     }
+    },
+    "4": {
+     "budget": {
+      "available_comparator_codes": 12,
+      "available_registered_codes": 12,
+      "comparator_budget_left": 1,
+      "comparator_registered_agreements": 12,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": true,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": true,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": true,
+       "maximum_abs_code_error_at_most_1": true,
+       "wrong_code_limit": true
+      },
+      "registered_budget_left": 1,
+      "resolved_raw_trials": 84,
+      "stage_case_pass": true,
+      "wrong_comparator_codes": 5,
+      "wrong_registered_codes": 5
+     },
+     "sha256": {
+      "measurements_sha256": "27fc3df7c41df3a38aff01b0cb16443e0c50a9d1caeb7fcb6696dbba401aac19",
+      "phase_sha256": "ccea3772ef694f8d393e7d6c00c3a38f7bff9df5d5ea3b2726aa613a38f1ac72",
+      "portable_sha256": "410bd1376fd912af643d9b1789d146a81bc0f16d22b831310bc35d363ef35779",
+      "retirement_sha256": "00fad146260097b2b56c58e9f6890ba97352a526c5552cc0a324e650e73a6de9"
+     }
+    },
+    "5": {
+     "budget": {
+      "available_comparator_codes": 9,
+      "available_registered_codes": 12,
+      "comparator_budget_left": null,
+      "comparator_registered_agreements": 9,
+      "conversions": 12,
+      "expected_raw_trials": 84,
+      "maximum_abs_comparator_code_error": 1,
+      "maximum_abs_registered_code_error": 1,
+      "original_checks": {
+       "edges_pass": true,
+       "handoff_cm_pass": true,
+       "handoff_diff_pass": true,
+       "original_slice_code_gates": false,
+       "primary_clock_train": true,
+       "source_target_pass": true
+      },
+      "original_slice_checks": {
+       "all_active_and_readout_common_modes_within_10mV": true,
+       "all_comparator_registered_codes_agree": false,
+       "all_original_physical_read_windows_valid": true,
+       "all_original_raw_bits_resolved": false,
+       "maximum_abs_code_error_at_most_1": false,
+       "wrong_code_limit": false
+      },
+      "registered_budget_left": 2,
+      "resolved_raw_trials": 81,
+      "stage_case_pass": false,
+      "wrong_comparator_codes": 4,
+      "wrong_registered_codes": 4
+     },
+     "sha256": {
+      "measurements_sha256": "dd5fabf5b6ba2a0ed01d52b635fba6a19cf6f3b8f1fab425345290accc74f25d",
+      "phase_sha256": "c9ee0bff7800cb6f2ab9c861384cfe59479f02a1d1732a3d706e89d1f37041ed",
+      "portable_sha256": "b87a74bf2a4926677a260135357115f4d830347628b3d29868ed411ba88c325e",
+      "retirement_sha256": "52a19e989e78241a69070205d1846f09ff4515f63503f925321a8a0e75c34667"
+     }
+    }
+   },
+   "job": "858001",
+   "missing_cases": [
+    2
+   ],
+   "observations_bytes": 389546,
+   "observations_sha256": "1cd7335502f61cd5544752036586701c5049f11d0e5c53c754ef2c83961b3b4c",
+   "source": {
+    "approval_sha256": "e6df8d1e39653caed199a62523bc10f2e3a50114732e33eaa2405c0e49b6fe5c",
+    "authorization_sha256": "ac9aac5ccfa65c4210b8893cea450fb5f60d0ad46b2d332b98889e3484f2bcd6",
+    "manifest_sha256": "0ef58c8d20948ab943ccbd12742d8b56a6f6225cdeda6181642737fe52206805",
+    "submission_sha256": "2100f3ab2cef645277778432e6d765848c09bca670ae21eda533811a385ab6e6"
+   }
+  }
+ },
+ "description": "Compact per-case gate record extracted from the two verified observations.json files (readsplit_read.py collect). Slot-level diagnostics are in pair_readsplit.json.",
+ "diagnostic_only": true,
+ "full_112gs_adc_pass": null,
+ "stage_frontend_pass": null
+}

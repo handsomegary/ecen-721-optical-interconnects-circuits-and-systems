@@ -8,6 +8,8 @@
 
 2026-11-21：[SAR7 單路 1.75 GS/s 完整 12 碼 TT 通過](campaigns/sar7_b0_balanced_tt_20261121/)；[112 GS/s 整合第一階段（8×8 有負載前端）](campaigns/ti112_frontend_tt_20261121/)未過，卡在 CML→SAR 交接。
 
+2026-12-29：[迭代史總表（P/N skew → SAR7 → 112 GS/s TI）](ITERATION_HISTORY.md)；112 GS/s 第 0 路最新完整迭代與重現組：[READSPLIT 配對 SLIMBUF／BITFORK（12/18）](campaigns/ti112_readsplit_pair_20261218/)，BITFORK 5 fF 三種歷史全過，但仍是含理想驅動的診斷候選，前端與整機判定仍為 null。
+
 ## 題目規格與目前狀態
 
 課程題目要求：224 Gb/s PAM4 ADC-based receiver front-end，由 analog front-end 加 time-interleaved ADC 組成；AFE 在 56 GHz Nyquist 頻率最多提供 20 dB peaking；ADC 為 7 bit、112 GS/s；並需包含補償 ±0.5 UI 差動 PN skew 的技術（112 GBaud 下約 ±4.464 ps）。題目未規定功耗、雜訊、full-scale 或 BER 門檻。
