@@ -1,0 +1,84 @@
+{
+  "800087_805033_input_common_mode": {
+    "fixed_cm_high_V": 0.815,
+    "fixed_cm_nominal_V": 0.756855,
+    "matched_apertures": 576,
+    "maximum_abs_high_minus_nominal_handoff_error_lsb": 0.8086083658623977
+  },
+  "815288_TARGET": {
+    "across_96_matched_history_triplets": {
+      "low": {
+        "above_one_lsb": 92,
+        "maximum_lsb": 11.153809106798107,
+        "median_lsb": 3.9566614616845186,
+        "minimum_lsb": 0.6667275857817145
+      },
+      "main": {
+        "above_one_lsb": 84,
+        "maximum_lsb": 6.574990419928567,
+        "median_lsb": 2.1452464582004893,
+        "minimum_lsb": 0.35360039215852623
+      }
+    },
+    "cases": 24,
+    "cml_input_common_mode_offset_from_0p756855_V_mV": {
+      "low": {
+        "maximum": 64.89832067011514,
+        "median": 57.22507769514745,
+        "minimum": 50.8773172045438
+      },
+      "main": {
+        "maximum": 66.2724632432552,
+        "median": 58.53780169378375,
+        "minimum": 52.11347216890805
+      }
+    },
+    "conversions": 288,
+    "family_max_half_span_lsb": {
+      "L1100_D125_X4_TG3_C2p5_RC4ps": {
+        "low": 10.967442958852729,
+        "main": 6.4610628375712755
+      },
+      "L1100_D125_X4_TG3_C5_RC4ps": {
+        "low": 11.153809106798107,
+        "main": 6.574990419928567
+      },
+      "L1100_D125_X6_TG3_C2p5_RC4ps": {
+        "low": 7.800121278752812,
+        "main": 3.662062390401246
+      },
+      "L1100_D125_X6_TG3_C5_RC4ps": {
+        "low": 7.829587016625368,
+        "main": 3.673567339934962
+      },
+      "L1100_D250_X4_TG3_C2p5_RC4ps": {
+        "low": 10.255906496445988,
+        "main": 6.076097792675198
+      },
+      "L1100_D250_X4_TG3_C5_RC4ps": {
+        "low": 10.426987002454595,
+        "main": 6.180716403933956
+      },
+      "L1100_D250_X6_TG3_C2p5_RC4ps": {
+        "low": 7.125325344120768,
+        "main": 3.3798236617673894
+      },
+      "L1100_D250_X6_TG3_C5_RC4ps": {
+        "low": 7.150130794899141,
+        "main": 3.3893135725785584
+      }
+    },
+    "half_span_definition": "For fixed family, conversion index, target and aperture, half of the signed handoff error range over the three histories, in LSB. This is a lower bound for a minimax correction that can depend on those fixed coordinates but not history."
+  },
+  "828131": {
+    "decision": "close_peaking_branch",
+    "source": "retained_peaking_828131.json"
+  },
+  "sources_sha256": {
+    "PAM4_TI112_ACQUISITION_FREEZE_ACCT1_TT_20261203_RESULTS/collect_815288/freeze_summary.json": "4a2de7d7686abf35b717992f561154c348ceb914052b4d7fe6f8ae286b6a05f5",
+    "PAM4_TI112_ACQUISITION_FREEZE_ACCT1_TT_20261203_RESULTS/collect_815288/study_report.json": "805234b5ef4f061ab64ec981c3ea9695bf0f28be644a100a3ff1910f89415321",
+    "PAM4_TI112_ISO_RETRY_ACCT1_TT_20261201_RESULTS/reconciled/merged_report.json": "a18f9d8ffb90e506e9cc455a378fa249143a204e6f9b701d2ec37f89ab9a8f0e",
+    "PAM4_TI112_ISO_RETRY_ACCT1_TT_20261201_RESULTS/reconciled/paired_comparison.json": "1f0b4a3bb1b7eb1d13bfa87096d8d245a04b497bb030514ccb14d77670513213",
+    "PAM4_TI112_SHUNT_PEAKING_ACCT1_TT_20261207_RESULTS/retained_peaking_828131.json": "eb8bf51a83c3aa005629ccea03a94deb07033ed8ebc0f737c24d90e31e400a97"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "analysis_kind": "offline_mathematical_and_illustrative_linear_behavior_only",
+  "not_actual_r3_or_r5_link_simulation": true,
+  "no_simulator_or_PDK": true,
+  "baud_Hz": 112000000000.0,
+  "UI_s": 8.928571428571428e-12,
+  "signal_Nyquist_Hz": 56000000000.0,
+  "sample_interval_s": 5.580357142857143e-13,
+  "samples_per_UI": 16,
+  "fixed_extra_common_latency_s": 1.7857142857142857e-11,
+  "skew_convention": "P=tau0+delta/2; N=tau0-delta/2; average fixed",
+  "scoring_timing": "ONE fixed known tau0 and detector phase for all skews; no per-skew xcorr/alignment",
+  "common_mode_assumption_V": 0.6,
+  "TX_Vppd": 0.4,
+  "PAM4_levels_differential_V": [
+    -0.2,
+    -0.06666666666666667,
+    0.06666666666666667,
+    0.2
+  ],
+  "seed": 20261111,
+  "splits": [
+    {
+      "role": "training",
+      "symbols": 4096,
+      "stream_id": "seed:20261111/spawn:0",
+      "seed_state": [
+        4084527128,
+        4009864404,
+        1639212715,
+        3722273737
+      ],
+      "sha256": "5a401e98cbea3d991fb53502d45a24db8bfefef73bf098b188d30e3c22e111ea"
+    },
+    {
+      "role": "validation",
+      "symbols": 2048,
+      "stream_id": "seed:20261111/spawn:1",
+      "seed_state": [
+        1666646064,
+        3986624878,
+        790802938,
+        3308178058
+      ],
+      "sha256": "12cf003a9cadea3a9b52f5453b7925344a5f53a557c19888c012858271320f17"
+    },
+    {
+      "role": "test",
+      "symbols": 4096,
+      "stream_id": "seed:20261111/spawn:2",
+      "seed_state": [
+        2063570561,
+        467039204,
+        1394328238,
+        1251319250
+      ],
+      "sha256": "de9e8b106a484d2eae587b2276346890fc4e87136fbc8134fe85da5b1df4e69c"
+    }
+  ],
+  "response": {
+    "kind": "illustrative_matched_two_pole_NO_actual_CTLE",
+    "each_pole_Hz": 18666666666.666668,
+    "zero_skew_voltage_gain_at_56GHz_dB": -19.999999999999996,
+    "missing_actual_r3_mixed_mode_H": true
+  },
+  "training_modes_separately_frozen": {
+    "raw": "illustrative_model_train_only_at_zero_skew; validation_only_ridge_selection",
+    "ideal_7bit": "separately trained at zero-skew quantized baseline; validation-only selection; frozen for scan"
+  },
+  "noise": "none supplied; no invented measured noise, sigma, bandwidth or 20-seed noise claims",
+  "ADC": "optional ideal numeric quantizer only; no physical ADC or BER qualification",
+  "optional_ideal_quantizer": {
+    "configuration": {
+      "kind": "ideal_numeric_7bit_midrise",
+      "fullscale_Vpp": 0.1,
+      "step_V": 0.00078125
+    },
+    "training_input": {
+      "kind": "ideal_numeric_7bit_midrise",
+      "bits": 7,
+      "fullscale_Vpp": 0.1,
+      "input_range_V": [
+        -0.05,
+        0.05
+      ],
+      "step_V": 0.00078125,
+      "samples": 4096,
+      "clipped_low_samples": 1164,
+      "clipped_high_samples": 1029,
+      "input_out_of_range_policy": "saturate; count strictly outside inclusive full-scale endpoints",
+      "threshold_tie_policy": "floor; zero maps to +step/2",
+      "physical_ADC_qualification": false
+    },
+    "validation_input": {
+      "kind": "ideal_numeric_7bit_midrise",
+      "bits": 7,
+      "fullscale_Vpp": 0.1,
+      "input_range_V": [
+        -0.05,
+        0.05
+      ],
+      "step_V": 0.00078125,
+      "samples": 2048,
+      "clipped_low_samples": 629,
+      "clipped_high_samples": 477,
+      "input_out_of_range_policy": "saturate; count strictly outside inclusive full-scale endpoints",
+      "threshold_tie_policy": "floor; zero maps to +step/2",
+      "physical_ADC_qualification": false
+    },
+    "stage": "one fixed sample/UI, BEFORE its separately frozen 17-tap FFE",
+    "not_physical_ADC_or_7bit_pass_claim": true
+  },
+  "threshold_policy": "numerical tolerances and any later acceptance thresholds are proposed engineering criteria, not course specifications",
+  "oracle_scope": "exact known delta; ideal independent inverse P/N delays including an advance; same frozen FFE; mathematical bound only, no physical compensation claim",
+  "implementation_sha256": {
+    "pn_skew.py": "1f0b2c58d524359f2d38c364c19bb910ad514d5ce86d5f76fcbf3915b48980f3",
+    "run_offline_analysis.py": "1d273fa27be5902dad3a24dea4570abe8d34f057ecda5a384fb87360230ca9eb"
+  },
+  "versions": {
+    "numpy": "2.5.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

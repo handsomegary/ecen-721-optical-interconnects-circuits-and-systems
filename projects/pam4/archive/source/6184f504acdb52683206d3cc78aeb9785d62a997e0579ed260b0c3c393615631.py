@@ -1,0 +1,215 @@
+"""Compare a complete BIT2 or BIT20 diagnostic to the same 72 measured FIR4 slots."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PIN = ['855954', '1155ad81406aea114d5ce7cabfbba1a25edf6d4877e105e83f2a408e682bd2f6']
+CONTROLS = {
+    'first': ('852232', 'a95e3f713994360589dc727a52abbb1cec71b360f44df59f1767081553197db5'),
+    'second': ('852260', '3a0cebd9f310b6aac952ceaa1f89038061d552164317d8d400c568b4ff909f5f')}
+MODES = {'BIT2': 'first', 'BIT20': 'second'}
+TAPS = [1.039050448939695, -0.0996008282574347, -0.018720624733725696, 0.004504225460216966]
+TARGETS = (64, 0, 127, 31, 96, 63, 65, 85, 42, 1, 126, 64)
+HISTORY = ('plateau', 'alternate', 'multilevel')
+LSB = .1 / 128
+READ_PS = (143., 232.5, 298., 364.5, 440., 497.5, 552.)
+COMPARE_PS = {'b2': 396., 'b0': 504.}
+BASE_SHA = 'a241a68926f765d00d9f66f8e8eebd96aca68b162c63f2464f9d60626ef100f3'
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def pack(obj):
+    return (json.dumps(obj, sort_keys=True, separators=(',', ':'), allow_nan=False)+'\n').encode()
+
+
+def read(path, sha):
+    need(path.is_file() and not path.is_symlink(), 'not a plain file')
+    data = path.read_bytes()
+    need(hashlib.sha256(data).hexdigest() == sha, 'digest mismatch')
+    return json.loads(data)
+
+
+def reference():
+    checks = (HERE/'SHA256SUMS.txt').read_text('ascii').splitlines()
+    need([s for s in checks if s.endswith('  bit_direct.json')] ==
+         [BASE_SHA+'  bit_direct.json'], 'wrong FIR4 file pin')
+    return read(HERE/'bit_direct.json', BASE_SHA), BASE_SHA
+
+
+def trims(mode):
+    t = {'b5': [6, 4], 'b1': [4, 6], 'b0': [8, 2] if mode == 'BIT20' else [7.5, 2.5]}
+    if mode in MODES:
+        t['b2'] = [6, 4]
+    return t
+
+
+def slot(row, raw, code, j):
+    target, start = TARGETS[j], j/1.75e9
+    def at(t, ps):
+        return abs(t-start-ps*1e-12) < 1e-18
+    need(row['conversion'] == raw['conversion'] == code['conversion'] == j and
+         row['target_code'] == code['expected_code'] == target and
+         row['target_diff_V'] == (target-63.5)*LSB, 'slot order or target')
+    for k in ('intended_edges_s', 'measured_edges_s'):
+        need(len(row[k]) == 3 and all(at(t, p) for t, p in zip(row[k], (38, 55, 65))), 'aperture')
+    values = {}
+    for ps, phase in ((55, 'low'), (65, 'main')):
+        node = row['handoff_at_'+phase]
+        error = (node['diff_V'] - row['target_diff_V'])/LSB
+        cm = (node['cm_V'] - .756855)*1000
+        need(abs(error-node['target_error_lsb']) < 1e-8 and
+             abs(cm-node['cm_error_mV']) < 1e-8, 'handoff measurement')
+        values[f'handoff{ps}_lsb'], values[f'handoff{ps}_cm_mV'] = error, cm
+    for field, key, limit in [('diff', 'lsb', 1), ('cm', 'cm_mV', 10)]:
+        need(row['handoff_'+field+'_pass'] is
+             all(abs(values[f'handoff{p}_{key}']) <= limit for p in (55, 65)), 'handoff gate')
+    bits, prefix = [], {}
+    for b, ps in zip(range(6, -1, -1), READ_PS, strict=True):
+        tag = f'b{b}'
+        w = row['decision_witness'][tag]
+        need(at(w['read']['time_s'], ps), 'read time')
+        v = w['read']['voltage_V']
+        p, n = v[f'q{b}p'], v[f'q{b}n']
+        need(math.isfinite(p) and math.isfinite(n), 'nonfinite read')
+        zero, one = min(.18-p, n-.72), min(p-.72, .18-n)
+        if tag in COMPARE_PS:
+            prefix[tag] = list(bits)
+            values.update({tag+'_margin0_mV': zero*1e3, tag+'_margin1_mV': one*1e3,
+                           tag+'_qp_mV': p*1e3, tag+'_qn_mV': n*1e3})
+            for point, offset in (('compare', 0), ('plus5', 5)):
+                x = w[point]
+                u = x['voltage_V']
+                sense = u['sensep'] - u['sensen']
+                need(at(x['time_s'], COMPARE_PS[tag]+offset) and
+                     abs(sense-x['sensep_minus_sensen_V']) < 1e-10, 'sense time or polarity')
+                values[tag+'_sense_'+point+'_mV'] = 1e3*sense
+        bits.append(0 if zero >= 0 else 1 if one >= 0 else None)
+    need(raw['bits_msb_to_lsb'] == bits and all(math.isfinite(x) for x in values.values()), 'raw bit')
+    comp = None if None in bits else sum(x << (6-i) for i, x in enumerate(bits))
+    reg = code['registered_565_code']
+    def err(x):
+        return None if x is None else x-target
+    agree = comp is not None and comp == reg
+    need((reg is None or (type(reg) is int and 0 <= reg <= 127)) and
+         comp == code['comparator_code'] and err(comp) == code['comparator_error'] and
+         err(reg) == code['registered_error'] and agree is code['comparator_registered_agreement'],
+         'inconsistent codes')
+    return dict(bits=bits, prefix=prefix, values=values, **code)
+
+
+def budget(c, slots):
+    z = c['slice_counts']
+    errs = [s['comparator_error'] for s in slots if s['comparator_error'] is not None]
+    regs = [s['registered_error'] for s in slots if s['registered_error'] is not None]
+    resolved = sum(x is not None for s in slots for x in s['bits'])
+    agree = sum(s['comparator_registered_agreement'] for s in slots)
+    wrong, reg_wrong = (sum(e != 0 for e in a) for a in (errs, regs))
+    peak = max(map(abs, errs), default=None)
+    counts = dict(conversions=12, expected_raw_trials=84, resolved_raw_trials=resolved,
+        available_comparator_codes=len(errs), available_registered_codes=len(regs),
+        comparator_registered_agreements=agree, wrong_comparator_codes=wrong,
+        maximum_abs_comparator_code_error=peak)
+    need(all(z[k] == v for k, v in counts.items()), 'native counts')
+    gates = dict(all_original_raw_bits_resolved=resolved == 84,
+        all_comparator_registered_codes_agree=agree == 12,
+        maximum_abs_code_error_at_most_1=len(errs) == 12 and peak <= 1,
+        wrong_code_limit=len(errs) == 12 and wrong <= 6,
+        all_original_physical_read_windows_valid=z['valid_physical_read_windows'] == 12,
+        all_active_and_readout_common_modes_within_10mV=z['valid_common_mode_frames'] == 12)
+    front = {k: all(r[k] is True for r in c['rows']) for k in
+             ('edges_pass', 'source_target_pass', 'handoff_diff_pass', 'handoff_cm_pass')}
+    front.update(primary_clock_train=c['clock_train']['actual_clock_train_pass'],
+                 original_slice_code_gates=all(gates.values()))
+    need(c['slice_gate']['checks'] == gates and c['checks'] == front and
+         c['stage_case_pass'] is all(front.values()), 'native gates')
+    return dict(**counts, original_checks=front, original_slice_checks=gates,
+                wrong_registered_codes=reg_wrong, maximum_abs_registered_code_error=max(map(abs,regs), default=None),
+                comparator_budget_left=6-wrong if len(errs) == 12 else None,
+                registered_budget_left=6-reg_wrong if len(regs) == 12 else None,
+                stage_case_pass=c['stage_case_pass'])
+
+
+def extract(report, mode):
+    need(mode in MODES or mode == 'FIR4', 'mode')
+    account = MODES.get(mode, 'second')
+    job = report['accepted_arrays']['A']
+    need(report['stage'] == report['study_stage'] == 'A' and report['execution_account'] == account
+         and report['status'] == 'complete' and report['diagnostic_only'] is True
+         and job.isdecimal() and report['accepted_arrays'] == {'A': job}
+         and (job == PIN[0] if mode == 'FIR4' else job not in {PIN[0], '855931', '852232', '852260'})
+         and (report['control_array'], report['control_report_sha256']) == CONTROLS[account]
+         and report['completed_cases'] == report['planned_cases'] == len(report['cases']) == 6
+         and report['stage_frontend_pass'] is report['full_112gs_adc_pass'] is None, 'study')
+    result = []
+    for i, c in enumerate(report['cases']):
+        s = c['design']
+        need(c['case_index'] == s['index'] == i and c['array_id'] == job and c['state'] == 'measured'
+             and s['study_mode'] == mode and s['study_account'] == c['execution_account'] == account
+             and s['hold_fF'] == (2.5 if i < 3 else 5) and s['stimulus'] == HISTORY[i%3]
+             and s['reference_array'] == s['control_array'] == CONTROLS[account][0]
+             and s['source_ohm'] == 1 and s['intervention_bank'] == 0 and s['open_delay_ps'] == 1.5
+             and s['hold_dummy_nmos_gate'] == 'clock' and s['hold_dummy_nmos_units'] == 1
+             and s['hold_dummy_nmos_width_nm'] == 1500 and s['reference_span_scale'] == 1.02
+             and s['differential_scale'] == .7893458881845794 and s['fir_base_array'] == '855931'
+             and s['fir_taps'] == TAPS and abs(s['fir_ui_s']-1/112e9) < 1e-24
+             and s.get('decision_base_array') == (PIN[0] if mode in MODES else None)
+             and s['trim_pq_aF'] == trims(mode), 'case or intervention')
+        need(len(c['rows']) == len(c['raw_decisions']) == len(c['codes']) == 12, 'missing slots')
+        slots = [slot(c['rows'][j], c['raw_decisions'][j], c['codes'][j], j) for j in range(12)]
+        result.append(dict(case_index=i, stimulus=s['stimulus'], hold_fF=s['hold_fF'],
+                           budget=budget(c, slots), slots=slots))
+    return result
+
+
+def compare(report, base):
+    need(hashlib.sha256(pack(base)).hexdigest() == BASE_SHA and base['pins'] == {'FIR4': PIN},
+         'changed baseline')
+    need(len(report['cases']) == 6, 'incomplete study')
+    mode = report['cases'][0]['design']['study_mode']
+    need(mode in MODES, 'unexpected intervention')
+    cases = []
+    for trial, old in zip(extract(report, mode), base['cases'], strict=True):
+        slots = []
+        for a, b in zip(trial['slots'], old['slots'], strict=True):
+            same = {k: None not in a['prefix'][k] and a['prefix'][k] == b['prefix'][k] for k in COMPARE_PS}
+            diff = {k: v-b['values'][k] for k, v in a['values'].items()}
+            slots.append(dict(conversion=a['conversion'], target_code=a['expected_code'],
+                              same_resolved_prefix=same, trial=a, fir4=b, trial_minus_fir4=diff))
+        cases.append(dict(case_index=trial['case_index'], stimulus=trial['stimulus'], hold_fF=trial['hold_fF'],
+                          trial_budget=trial['budget'], fir4_budget=old['budget'], slots=slots))
+    return dict(mode=mode, trial_array=report['accepted_arrays']['A'], reference_pins=base['pins'],
+                matched_slots_per_reference=72, original_case_pass=[c['stage_case_pass'] for c in report['cases']],
+                stage_frontend_pass=None, full_112gs_adc_pass=None, cases=cases,
+                interpretation='Signed margins in mV are min(180-low,high-720) for each polarity. '
+                    'Sense is P minus N at compare and +5 ps. Deltas use the same slot. '
+                    'A changed or unresolved prefix confounds bit attribution. '
+                    'Registered budget is descriptive only. Incomplete code sets have null budget. No new gate.')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--report', type=Path, required=True)
+    p.add_argument('--trial-sha256', required=True)
+    p.add_argument('--output', type=Path, required=True)
+    args = p.parse_args()
+    base, h = reference()
+    result = compare(read(args.report, args.trial_sha256), base)
+    result.update(trial_sha256=args.trial_sha256, reference_sha256=h)
+    data = pack(result)
+    need(args.output.resolve().parent != HERE and not args.output.is_symlink(), 'write outside package')
+    if not args.output.exists():
+        with args.output.open('xb') as f:
+            f.write(data)
+    need(args.output.read_bytes() == data, 'conflicting result')
+    print(result['mode'], result['trial_array'], 72, hashlib.sha256(data).hexdigest())
+
+
+if __name__ == '__main__':
+    main()

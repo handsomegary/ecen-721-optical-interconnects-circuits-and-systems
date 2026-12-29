@@ -1,0 +1,708 @@
+"""Run and measure the fixed trim TT trial against its measured PRECHARGE control."""
+from bisect import bisect_left
+from functools import lru_cache
+from hashlib import sha256
+import math
+import os
+from pathlib import Path
+import sys
+
+import study_design as design
+
+
+HERE = Path(__file__).resolve().parent
+MANIFEST = HERE / "SHA256SUMS.txt"
+AUTH = HERE / "AUTHORIZATION.json"
+SCHEMA = HERE.name.lower()
+STAGE, ACCOUNT = design.STAGE, design.ACCOUNT
+RC_MANIFEST = "337800b3ee139453361524b910ca69872cb9e2a6464712303ac12de240712d63"
+RC_AUTH = "9724d7ed1c76db656470a93374bb0c8452ffa61525e8796447bd6b0f7c8dc3e8"
+rc_package = Path(os.environ.get("PAM4_RC_PACKAGE", HERE.parent / "PAM4_TI112_RC_DEGEN_TT_20261128")).resolve(strict=True)
+manifest = (rc_package / "SHA256SUMS.txt").read_bytes()
+if sha256(manifest).hexdigest() != RC_MANIFEST:
+    raise ValueError("Changed 794080 control package")
+for line in manifest.decode("ascii").splitlines():
+    pin, name = line.split("  ", 1)
+    if Path(name).name != name or sha256((rc_package / name).read_bytes()).hexdigest() != pin:
+        raise ValueError("Changed 794080 dependency: " + name)
+sys.path.insert(0, str(rc_package))
+import rc_case as rc
+from rc_case import GRID_AUTH, GRID_MANIFEST, capture_transients, digest, grid, need, parent, read, save
+
+need(rc.HERE == rc.design.HERE == rc_package and digest(rc.AUTH) == RC_AUTH,
+     "794080 control or analyzer differs from the pinned package")
+
+
+def check_index(index):
+    need(type(index) is int and 0 <= index < 24, "Unknown TI112 study case")
+
+
+def control_pin(spec):
+    i = spec["index"]
+    check_index(i)
+    index = spec["control_case_index"]
+    native, pins = design._parent()
+    control = native.case_spec(index)
+    need(spec == design.case_spec(i) and index == i
+         and control["study_mode"] == "PRECHARGE" and spec["study_mode"] == "TRIM"
+         and spec["control_hardware_group"] == control["hardware_group"]
+         and spec["control_local_index"] == spec["control_global_index"] == index
+         and spec["study_account"] == ACCOUNT == "second" and spec["study_stage"] == STAGE == "A"
+         and spec["assist_parked"] is False and spec["assist_advance_ps"] == 6
+         and spec["neutral_edges_ps"] == [1,2,38,39]
+         and all(spec[k]==v for k,v in design.trim_spec().items())
+         and spec["precharge_bits"] == [5,1,0] and spec["precharge_devices"] == ["SX","SY"]
+         and spec["control_precharge_width_nm"] == 240 and spec["precharge_width_nm"] == 240
+         and spec["reference_span_scale"] == design.SPAN_SCALE == 1.0
+         and spec["reference_common_V"] == design.REF_CM == .45
+         and spec["reference_hi_V"] == design.REF_HI and spec["reference_lo_V"] == design.REF_LO
+         and spec["actual_reference_span_V"] == design.REF_HI-design.REF_LO, "Wrong 845982 PRECHARGE control mapping")
+    return pins[str(index)]
+
+
+@lru_cache(maxsize=24)
+def native_metadata(index):
+    return design._control(index)[1]
+
+
+def bound_input(index, expected_hash):
+    check_index(index)
+    portable, meta = design.build(index)
+    diag, wave = meta["diagnostic"], meta["wave"]
+    spec = design.case_spec(index)
+    native = native_metadata(spec["control_case_index"])
+    baseline = native["diagnostic"]
+    need(sha256(portable).hexdigest() == expected_hash == meta["portable_sha256"]
+         and diag["case"] == spec and diag["study_mode"] == spec["study_mode"]
+         and diag["control_sha256"] == control_pin(spec) == native["portable_sha256"]
+         and all(diag[k] == value for k, value in baseline.items() if k not in ("case", "control_sha256", "study_mode"))
+         and diag["winner_portable_sha256"] == parent.SLICE_SHA
+         and wave == native["wave"]
+         and abs(wave["nominal_reference_span_V"]*design.SPAN_SCALE-spec["actual_reference_span_V"]) < 1e-15
+         and tuple(cv["expected_code"] for cv in wave["conversions"]) == parent.TARGETS
+         and diag["secondary_main_pair"] == wave["dac_pair"] and diag["secondary_low_pair"] == wave["low_pair"]
+         and admitted_probes(diag) <= {"time", *wave["saved_signals"]},
+         "Trial input, native R0 control, target, original scoring grid or circuit probes differ")
+    return portable, meta
+
+
+def execute(root, index, slurm_job, ticket, approval):
+    portable, meta = bound_input(index, approval["portable_sha256"][str(index)])
+    source = parent.stack()[3]
+    original = source.base.run.__globals__["original"]
+    kit = original.model_preflight.verify_private_kit(Path(os.environ["PAM4_PDK_ROOT"]), "tt")
+    simulator, env = source.common.environment()
+    token = source.base.review.gm_center64.BASE.MODEL_TOKEN.encode("ascii")
+    private_path = kit["model_root"].encode("utf-8")
+    actual = portable.replace(token, private_path)
+    need(portable.count(token) == 1 and actual.replace(private_path, token) == portable, "Invalid TT staging")
+    directory = root / f"case-{index}"
+    directory.mkdir()
+    with (directory/"bench.scs").open("xb") as stream:
+        stream.write(actual)
+    # Preserve the grid's on-disk measurement schema for its pinned analyzer.
+    # Campaign, solver and approval identities are independently bound to this run.
+    facts = dict(schema=grid.case.SCHEMA, campaign_schema=SCHEMA, stage="A", study_stage=STAGE,
+                 execution_account=ACCOUNT, case_index=index,
+                 array_task_id=index, array_id=ticket["job_id"], slurm_job_id=slurm_job,
+                 approval_sha256=digest(root/"approval.json"), submission_sha256=digest(root/"submission.json"),
+                 winner_sha256=parent.PHASE_SHA, portable_sha256=meta["portable_sha256"],
+                 bench_sha256=digest(directory/"bench.scs"), settings=meta["diagnostic"], wave=meta["wave"])
+    save(directory/"case.json", facts)
+    source.common.run_classic(directory, facts["bench_sha256"],
+        dict(format=SCHEMA, case_id=f"{SCHEMA}_{index}", case_sha256=digest(directory/"case.json"),
+             design_source_sha256=digest(MANIFEST)),
+        read(AUTH)["solver_timeout_seconds"], simulator, env, max_solver_file_bytes=parent.MAX_FILE)
+
+
+def evidence(root, index, ticket, approval):
+    check_index(index)
+    directory = root / f"case-{index}"
+    need(directory.resolve(strict=True) == directory, "Redirected case directory")
+    facts, status = read(directory/"case.json"), read(directory/"run_status.json")
+    spec = design.case_spec(index)
+    _, meta = bound_input(index, approval["portable_sha256"][str(index)])
+    need(ticket["state"] == "accepted" and ticket["root"] == str(root)
+         and ticket["job_id"] == facts["array_id"] and facts["stage"] == "A"
+         and facts["case_index"] == facts["array_task_id"] == index
+         and facts["schema"] == grid.case.SCHEMA and facts["campaign_schema"] == status["format"] == SCHEMA
+         and status["case_id"] == f"{SCHEMA}_{index}"
+         and facts["settings"] == meta["diagnostic"] and facts["wave"] == meta["wave"]
+         and facts["study_stage"] == STAGE and facts["execution_account"] == ACCOUNT
+         and facts["settings"]["case"] == spec
+         and facts["settings"]["control_sha256"] == control_pin(spec)
+         and str(facts["slurm_job_id"]).isdecimal() and facts["slurm_job_id"] == status["slurm_job_id"]
+         and ticket["approval_sha256"] == facts["approval_sha256"] == digest(root/"approval.json")
+         and facts["submission_sha256"] == digest(root/"submission.json")
+         and facts["portable_sha256"] == approval["portable_sha256"][str(index)]
+         and facts["winner_sha256"] == parent.PHASE_SHA and status["case_sha256"] == digest(directory/"case.json")
+         and status["design_source_sha256"] == digest(MANIFEST)
+         and status["input_deck_sha256_before"] == status["input_deck_sha256_after"] == facts["bench_sha256"]
+         == digest(directory/"bench.scs") and status["spectre_log_sha256"] == digest(directory/"spectre.log")
+         and status["status"] == "spectre_completed" and status["exit_code"] == 0,
+         "TI112 study case or solver receipt differs")
+    return directory, facts, status
+
+
+EDGES = ("master", "low", "main")
+PATH_PAIRS = dict(hold="primary_hold_pair", cml_output="cml_output_pair", handoff="handoff_pair",
+                  secondary_low="secondary_low_pair", secondary_main="secondary_main_pair")
+RESIDUALS = dict(cml_minus_hold=("cml_output", "hold"), handoff_minus_cml=("handoff", "cml_output"),
+                 low_minus_handoff=("secondary_low", "handoff"), main_minus_handoff=("secondary_main", "handoff"))
+
+
+def node_pairs(settings):
+    native = ["inp", "inn"]
+    pairs = {key: settings[field] for key, field in PATH_PAIRS.items()}
+    need(settings["active_bank"] == settings["active_branch"] == 0
+         and settings["study_stage"] == STAGE and settings["study_account"] == ACCOUNT
+         and pairs == dict(hold=["ti_h1p0", "ti_h1n0"], handoff=native, secondary_low=["lp", "ln"],
+                           secondary_main=["mp", "mn"],
+                           cml_output=["ti_xfer_p0","ti_xfer_n0"]),
+         "Unexpected aperture probe polarity, bank, stage or account")
+    return pairs
+
+
+def admitted_probes(settings):
+    measured = {node for pair in node_pairs(settings).values() for node in pair}
+    return (parent.stack()[1].scoring.required_nodes() | parent.probes(settings) | measured
+            | set(design.CONTROL_NODES) | set(CLOCK_NODES) | DECISION_NODES)
+
+
+def point_value(points, at):
+    right = bisect_left([time for time, _ in points], at)
+    if right == 0:
+        return points[0][1]
+    if right == len(points):
+        return points[-1][1]
+    (t0, v0), (t1, v1) = points[right-1:right+1]
+    return v0 + (v1-v0)*(at-t0)/(t1-t0)
+
+
+ZERO_PROBES_PS = (0,1,1.5,2,20,37,38,38.5,39,40,44,44.5,45,49,52,52.5,53,55,65,67)
+ZERO_PROBES = tuple(design.CONTROL_NODES) + ("ti_xfer_p0","ti_xfer_n0","inp","inn","rhi","rlo")
+
+
+def check_endpoint(t, wave, points, controls, drain, handoff):
+    """Validate at actual saved endpoints, even when the desired time is a PWL corner."""
+    alpha, command, mask, hp, hn = controls
+    need(all(math.isfinite(x) for x in (*controls,*drain,*handoff)), "Nonfinite fixture voltage")
+    need(all(abs(x-point_value(p,t)) <= 1e-6 for x,p in zip((alpha,command),points,strict=True)),
+         "Wrong fixture timing, polarity or PWL amplitude")
+    correction = .5*alpha*(command-(drain[0]-drain[1]))
+    need(abs(hp-drain[0]-correction) <= 1e-6 and abs(hn-drain[1]+correction) <= 1e-6,
+         "Original diagnostic drive does not match the measured drain and command")
+    scale = wave["vdd_V"]
+    need(abs(mask-scale*design.zero_factor(t,wave["period_s"])) <= 1e-6,
+         "Wrong neutral pulse amplitude or timing")
+    cm = .5*(hp+hn)
+    diff = (hp-hn)*(1-mask/scale)
+    need(abs(handoff[0]-cm-.5*diff) <= 1e-6 and abs(handoff[1]-cm+.5*diff) <= 1e-6,
+         "Wrong secondary differential or live common mode")
+
+
+def check_reference_samples(ends):
+    for node, expected in (("rhi",design.REF_HI),("rlo",design.REF_LO)):
+        need(len(ends[node])==2 and all(math.isfinite(v) and abs(v-expected) <= 1e-6 for v in ends[node]),
+             "Wrong reference voltage at a saved endpoint")
+
+
+def zero_record(at, bracket, volts, wave, points):
+    left,right = bracket
+    need(0 <= left <= at <= right <= wave["stop_s"]+1.01*wave["strobe_s"]
+         and right-left <= 1.01*wave["strobe_s"] and set(volts) == set(ZERO_PROBES)
+         and all(len(v)==2 and (left!=right or v[0]==v[1]) for v in volts.values()),
+         "Invalid neutral-window voltage bracket")
+    check_reference_samples(volts)
+    for side,t in enumerate(bracket):
+        data = [volts[k][side] for k in ZERO_PROBES]
+        check_endpoint(t,wave,points,data[:5],data[5:7],data[7:9])
+    fraction = 0. if left==right else (at-left)/(right-left)
+    values = {k:a+fraction*(b-a) for k,(a,b) in volts.items()}
+    return dict(time_s=at,trace_bracket_s=bracket,bracket_voltage_V=volts,
+                interpolated_mask_V=values["ti_zero"], reference_span_V=values["rhi"]-values["rlo"],
+                reference_common_V=(values["rhi"]+values["rlo"])/2,
+                unmasked_diff_V=values["ti_history_p"]-values["ti_history_n"],
+                handoff_diff_V=values["inp"]-values["inn"],
+                cm_change_mV=500*(values["inp"]+values["inn"]-values["ti_history_p"]-values["ti_history_n"]))
+
+
+def capture_zero(times,values,wave,settings,conversion):
+    points = design.command_points(settings["target_slots"],settings["study_mode"])
+    records = {}
+    for ps in ZERO_PROBES_PS:
+        at = conversion*wave["period_s"]+ps*1e-12
+        need(times[0] <= at <= times[-1], "Missing neutral-window sample")
+        right = bisect_left(times,at)
+        left = right if times[right]==at else right-1
+        bracket = [times[left],times[right]]
+        volts = {k:[values[k][left],values[k][right]] for k in ZERO_PROBES}
+        records[str(ps)] = zero_record(at,bracket,volts,wave,points)
+    return records
+
+
+def verify_zero(row,wave,settings):
+    records = row["zero_witness"]
+    need(set(records)==set(map(str,ZERO_PROBES_PS)), "Incomplete neutral-window timeline")
+    points = design.command_points(settings["target_slots"],settings["study_mode"])
+    for ps in ZERO_PROBES_PS:
+        at = row["conversion"]*wave["period_s"]+ps*1e-12
+        item = records[str(ps)]
+        need(item == zero_record(at,item["trace_bracket_s"],item["bracket_voltage_V"],wave,points),
+             "Neutral-window readings differ from saved samples")
+
+
+def verify_fixture(wave, at, bracket, samples, controls, settings, slot_index, edge):
+    need(edge in EDGES and settings["target_slots"] == design.evidence()[
+         str(settings["case"]["control_case_index"])]["slots"], "Unbound analog fixture")
+    if at is None:
+        need(controls is None, "Missing edge has control readings")
+        return
+    mode = settings["study_mode"]
+    slot = settings["target_slots"][slot_index]
+    points = design.command_points(settings["target_slots"],mode)
+    t_ref = slot[{"master":"master_s","low":"low_s","main":"main_s"}[edge]]
+    need(abs(at-t_ref) <= 0.25e-12, "Fixture and measured edge disagree")
+    need(set(controls) == set(design.CONTROL_NODES), "Missing fixture measurements")
+    for side, t in enumerate(bracket):
+        readings = [controls[k][side] for k in design.CONTROL_NODES]
+        drain = [samples["cml_output"][k][side] for k in ("positive_V","negative_V")]
+        handoff = [samples["handoff"][k][side] for k in ("positive_V","negative_V")]
+        check_endpoint(t,wave,points,readings,drain,handoff)
+        alpha = readings[0]
+        enabled = edge != "master" or mode in design.EARLY_MODES
+        need(abs(alpha-float(enabled)) <= 1e-6, "Target coverage differs from selected aperture")
+
+
+
+def sample_record(at, bracket, samples, wave, settings, target, controls, slot_index, edge):
+    """Reproduce the signed readings from the same saved sample(s) on both sides."""
+    pairs = node_pairs(settings)
+    verify_fixture(wave, at, bracket, samples, controls, settings, slot_index, edge)
+    strobe, lsb, ref = wave["strobe_s"], wave["lsb_V"], wave["input_cm_V"]
+    need(all(math.isfinite(x) for x in (strobe, lsb, ref, target)) and min(strobe, lsb) > 0,
+         "Invalid aperture scaling")
+    nodes = dict.fromkeys(pairs)
+    diff_residual = dict.fromkeys(RESIDUALS)
+    cm_residual = dict.fromkeys(RESIDUALS)
+    unity = None
+    if at is not None:
+        left, right = bracket
+        need(math.isfinite(at) and 0 <= left <= at <= right <= wave["stop_s"] + strobe * 1.01
+             and right-left <= 1.01 * strobe, "Aperture lacks a valid saved-grid bracket")
+        fraction = (at-left)/(right-left) if left < right else 0.0
+        for key, pair in pairs.items():
+            volts = samples[key]
+            def interpolate(channel):
+                v0, v1 = volts[channel]
+                need(math.isfinite(v0) and math.isfinite(v1) and (left != right or v0 == v1),
+                     "Invalid saved aperture samples")
+                return v0 + fraction*(v1-v0)
+            p, n = interpolate("positive_V"), interpolate("negative_V")
+            diff, cm = p-n, (p+n)/2
+            nodes[key] = dict(pair=pair, bracket_voltage=volts, positive_V=p, negative_V=n, diff_V=diff,
+                              cm_V=cm, target_error_lsb=(diff-target)/lsb, cm_error_mV=1000*(cm-ref))
+        for key, (a, b) in RESIDUALS.items():
+            diff_residual[key] = (nodes[a]["diff_V"] - nodes[b]["diff_V"])/lsb
+            cm_residual[key] = 1000*(nodes[a]["cm_V"] - nodes[b]["cm_V"])
+        unity = all(abs(nodes["handoff"][k]-nodes["cml_output"][k]) <= 1e-6 for k in ("positive_V","negative_V"))
+        # The mask is still high at the nominal master event. Endpoint checks
+        # above account for edge jitter and interpolation across the release.
+    else:
+        need(bracket is None and samples is None, "Missing aperture has a saved reading")
+    return dict(time_s=at, strobe_s=strobe, trace_bracket_s=bracket, nodes=nodes, fixture_bracket=controls,
+                residual_lsb=diff_residual, residual_cm_mV=cm_residual, unity_readback=unity)
+
+
+CLOCK_NODES = ("track", "trackb", "ti_assist", "ti_assistb")
+PLATE_PAIRS = {"secondary_main": ("mp", "mn"), "secondary_low": ("lp", "ln"), "handoff": ("inp", "inn")}
+WITNESS_NODES = (*CLOCK_NODES, *(node for pair in PLATE_PAIRS.values() for node in pair))
+
+
+def witness_schedule(wave, conversion):
+    main = wave["main_track_close_s"] + conversion * wave["period_s"]
+    # Main opens 504 ps after the previous main falling midpoint. Slot zero starts in track.
+    opening = main - wave["period_s"] + 504e-12
+    return dict(slot_start=conversion * wave["period_s"], opens_pre=opening-1e-12,
+                opens_mid=opening, opens_post=opening+1e-12,
+                early_pre=main-7e-12, early_mid=main-6e-12, early_post=main-5e-12,
+                main_pre=main-1e-12, main_mid=main, main_post=main+1e-12)
+
+
+def expected_clocks(t, wave, mode):
+    period, close, scale = wave["period_s"], wave["main_track_close_s"], wave["vdd_V"]
+    # Pick the acquisition whose rising ramp has most recently started.
+    opening = close - period + 504e-12
+    cycle = math.floor((t-opening+0.5e-12)/period)
+    opening += period*cycle
+    close += period*cycle
+
+    def pulse(fall):
+        return scale * max(0., min(1., .5+(t-opening)/1e-12, .5+(fall-t)/1e-12))
+
+    main = pulse(close)
+    assist = pulse(close-6e-12) if mode in design.MODES else 0.
+    return (main, scale-main, assist, scale-assist)
+
+
+def clock_train(times, values, wave, mode):
+    # Check the entire archived transient, including the long conversion between apertures.
+    peaks = {}
+    for index, t in enumerate(times):
+        for node, expected in zip(CLOCK_NODES, expected_clocks(t, wave, mode), strict=True):
+            observed = values[node][index]
+            error = abs(observed-expected)
+            if node not in peaks or error > peaks[node]["max_error_V"]:
+                peaks[node] = dict(time_s=t, measured_V=observed, expected_V=expected, max_error_V=error)
+    result = dict(samples=len(times), first_s=times[0], last_s=times[-1],
+                  max_gap_s=max(b-a for a,b in zip(times,times[1:])), rails=peaks)
+    verify_clock_train(result, wave, mode)
+    return result
+
+
+def verify_clock_train(record, wave, mode):
+    strobe, stop = wave["strobe_s"], wave["stop_s"]
+    need(type(record["samples"]) is int and record["samples"] >= math.floor(stop/strobe)
+         and record["first_s"] == 0 and abs(record["last_s"]-stop) <= 1.01*strobe
+         and 0 < record["max_gap_s"] <= 1.01*strobe and mode in design.MODES
+         and set(record["rails"]) == set(CLOCK_NODES), "Incomplete entire assist clock train")
+    for index, node in enumerate(CLOCK_NODES):
+        peak = record["rails"][node]
+        t = peak["time_s"]
+        need(0 <= t <= record["last_s"] and peak["expected_V"] == expected_clocks(t, wave, mode)[index]
+             and peak["max_error_V"] == abs(peak["measured_V"]-peak["expected_V"])
+             and peak["max_error_V"] <= .005*wave["vdd_V"], "Clock train differs from circuit command: "+node)
+
+
+def witness_record(at, bracket, volts, wave, conversion, mode):
+    if at < 0:
+        need(bracket is None and volts is None, "Pre-transient edge has a measurement")
+        return None
+    left, right = bracket
+    need(0 <= left <= at <= right <= wave["stop_s"] + 1.01*wave["strobe_s"]
+         and right-left <= 1.01*wave["strobe_s"] and set(volts) == set(WITNESS_NODES),
+         "Invalid assist trace interval or node inventory")
+    scale = wave["vdd_V"]
+    need(mode in design.MODES and scale > 0, "Wrong assist command or supply")
+    for side, t in enumerate(bracket):
+        expected = expected_clocks(t, wave, mode)
+        for node, value in zip(CLOCK_NODES, expected, strict=True):
+            need(abs(volts[node][side]-value) <= .005*scale, "Clock witness differs from the bound command: " + node)
+    fraction = (at-left)/(right-left) if right > left else 0.
+    readings = {}
+    for node in WITNESS_NODES:
+        p, q = volts[node]
+        need(math.isfinite(p) and math.isfinite(q) and (left != right or p == q), "Invalid saved witness samples")
+        readings[node] = p + fraction*(q-p)
+    nodes = {name: dict(diff_V=readings[p]-readings[n], cm_V=(readings[p]+readings[n])/2)
+             for name,(p,n) in PLATE_PAIRS.items()}
+    return dict(time_s=at, trace_bracket_s=bracket, bracket_voltage=volts,
+                clock_V={k:readings[k] for k in CLOCK_NODES}, nodes=nodes)
+
+
+def capture_witness(times, values, wave, conversion, mode):
+    result = {}
+    for name, at in witness_schedule(wave, conversion).items():
+        bracket = volts = None
+        if at >= 0:
+            need(times[0] <= at <= times[-1], "Assist witness outside saved waveform")
+            right = bisect_left(times, at)
+            left = right if times[right] == at else right-1
+            bracket = [times[left], times[right]]
+            volts = {node: [values[node][left], values[node][right]] for node in WITNESS_NODES}
+        result[name] = witness_record(at, bracket, volts, wave, conversion, mode)
+    return result
+
+
+def verify_witness(row, wave, mode):
+    records = row["assist_witness"]
+    schedule = witness_schedule(wave, row["conversion"])
+    need(set(records) == set(schedule), "Incomplete assist witnesses")
+    for name, at in schedule.items():
+        entry = records[name]
+        expected = witness_record(at, entry["trace_bracket_s"] if entry else None,
+                                  entry["bracket_voltage"] if entry else None, wave, row["conversion"], mode)
+        need(expected == entry, "Archived assist witness differs from its saved samples")
+
+
+def decision_nodes(bit):
+    stems = ("q{b}p", "q{b}n", "clk{b}", "trial{b}", "bit{b}", "bit{b}b",
+             "XCMP{b}.x", "XCMP{b}.y", "c{b}z", "cb{b}z", "c{b}o", "cb{b}o",
+             "b{b}p", "b{b}n", "qmid{b}p", "qmid{b}n", "qdecode{b}p", "qdecode{b}n")
+    names = [name.format(b=bit) for name in stems]
+    names += ["mp", "mn", "lp", "ln", "sensep", "sensen", "rhi", "rlo"]
+    if bit == 1:
+        names += ["clk1_boost", "XCMP1.tail", "trial2", "bit2", "bit2b", "c2z", "cb2z",
+                  "c2o", "cb2o", "b2p", "b2n", "b3p", "b3n", "clk0", "trial0", "b0p", "b0n"]
+
+    return tuple(names)
+
+
+DECISION_NODES = {node for bit in range(7) for node in decision_nodes(bit)}
+PS = 1e-12
+
+
+def decision_schedule(trial):
+    compare = trial["compare_s"]
+    schedule = dict(pre=trial["pre_s"], compare=compare, plus5=compare+5*PS, read=trial["read_s"])
+    if trial["bit"] == 1:
+        # Keep the earlier timing trial's observation instants on this native waveform.
+        delayed = compare+4*PS
+        schedule.update(delayed_pre=trial["pre_s"]+4*PS, delayed_compare=delayed, delayed_plus5=delayed+5*PS,
+                        launch=trial["launch_s"], release=trial["trial_release_s"], next_compare=compare+50.5*PS)
+    if trial["bit"] in (2,3):
+        b = trial["bit"]
+        # Measured first at the fixed deadline and again at the next SAR compare.
+        schedule.update(release=trial["trial_release_s"],next_compare=compare+(71.5 if b==3 else 57.5)*PS)
+        if b == 3:
+            schedule["plus10"] = compare+10*PS
+    return schedule
+
+
+def b2_reference_observation(volts, supply):
+    """Decode full-rail commands and compare actual bottom plates with each reference."""
+    def rail_state(enable, complement):
+        if enable >= .8*supply and complement <= .2*supply:
+            return "on"
+        if enable <= .2*supply and complement >= .8*supply:
+            return "off"
+        return "transition"
+
+    z = rail_state(volts["c2z"], volts["cb2z"])
+    o = rail_state(volts["c2o"], volts["cb2o"])
+    selected = {("on","off"): "Z", ("off","on"): "O"}.get((z,o))
+    pos, neg = volts["b2p"], volts["b2n"]
+    hi, lo = volts["rhi"], volts["rlo"]
+    return dict(z_command=z, o_command=o, selected_full_rail=selected,
+                bottom_diff_V=pos-neg, reference_span_V=hi-lo,
+                z_pos_error_V=pos-hi, z_neg_error_V=neg-lo,
+                o_pos_error_V=pos-lo, o_neg_error_V=neg-hi)
+
+
+def decision_record(bit, at, bracket, ends, wave):
+    t0, t1 = bracket
+    need(0 <= t0 <= at <= t1 <= wave["stop_s"] + wave["strobe_s"] and t1-t0 <= wave["strobe_s"]*1.01
+         and set(ends) == set(decision_nodes(bit)), "Incomplete SAR decision interval or node set")
+    check_reference_samples(ends)
+    fraction = 0. if t0 == t1 else (at-t0)/(t1-t0)
+    voltages = {}
+    for node, (a,b) in ends.items():
+        need(math.isfinite(a) and math.isfinite(b) and (t0 != t1 or a == b), "Invalid SAR saved voltage")
+        voltages[node] = a+fraction*(b-a)
+    if bit in (1,3):
+        origin = math.floor(at/wave["period_s"])*wave["period_s"]
+        mids = (("clk1",453.5),("clk1_boost",463.5)) if bit==1 else (("clk3",324.5),)
+        for node,mid_ps in mids:
+            for t,level in zip(bracket,ends[node],strict=True):
+                offset_ps = (t-origin)/PS
+                expected = wave["vdd_V"]*max(0.,min(1.,.5+offset_ps-mid_ps,.5+568.-offset_ps))
+                need(abs(level-expected) <= .005*wave["vdd_V"], "SAR timing probe disagrees with fixed TT pulse")
+    if bit == 1:
+        for t,level in zip(bracket,ends["trial1"],strict=True):
+            offset_ps = (t-origin)/PS
+            expected = wave["vdd_V"]*max(0.,min(1.,.5+offset_ps-440.5,.5+499.5-offset_ps))
+            need(abs(level-expected)<=.005*wave["vdd_V"], "Unexpected trial pulse")
+    def diff(p,n):
+        return voltages[p]-voltages[n]
+    regen = wave["internal_regeneration_pairs"][str(bit)]
+    need(regen == [f"XCMP{bit}.x", f"XCMP{bit}.y"], "Wrong comparator regeneration polarity")
+    record = dict(time_s=at, trace_bracket_s=bracket, bracket_voltage_V=ends, voltage_V=voltages,
+                mp_minus_mn_V=diff("mp","mn"), lp_minus_ln_V=diff("lp","ln"),
+                sensep_minus_sensen_V=diff("sensep","sensen"), x_minus_y_V=diff(*regen),
+                rawp_minus_rawn_V=diff(f"q{bit}p", f"q{bit}n"),
+                bottomp_minus_bottomn_V=diff(f"b{bit}p", f"b{bit}n"))
+    if bit in (1,2):
+        record["b2_reference"] = b2_reference_observation(voltages, wave["vdd_V"])
+    return record
+
+
+def crossing_schedule(wave, conversion):
+    origin = conversion*wave["period_s"]
+    schedule = dict(compare_rise=("clk1",453.5,1), boost_rise=("clk1_boost",463.5,1))
+    schedule.update(b3_compare_rise=("clk3",324.5,1),
+                    trial_rise=("trial1",440.5,1), trial_fall=("trial1",499.5,-1), b0_rise=("clk0",504.,1))
+    # Both pulse ends stay fixed. The final transient ends before that last reset.
+    if origin+569*PS <= wave["stop_s"]:
+        schedule.update(compare_fall=("clk1",568.,-1), boost_fall=("clk1_boost",568.,-1))
+        schedule.update(b3_compare_fall=("clk3",568.,-1))
+    return {k:(node,origin+ps*PS,direction) for k,(node,ps,direction) in schedule.items()}
+
+
+def crossing_record(node, expected, direction, bracket, levels, wave):
+    left,right = bracket
+    a,b = levels
+    threshold = .5*wave["vdd_V"]
+    need(0 <= left < right <= wave["stop_s"] and right-left <= 1.01*wave["strobe_s"]
+         and all(math.isfinite(x) for x in levels) and direction*(b-a)>0
+         and direction*(threshold-a)>=0 and direction*(b-threshold)>=0, "Invalid measured clock crossing")
+    at = left+(right-left)*(threshold-a)/(b-a)
+    need(abs(at-expected)<=.125*PS, "Measured compare/boost crossing outside timing tolerance")
+    return dict(node=node, expected_s=expected, time_s=at, direction=direction,
+                trace_bracket_s=bracket, bracket_voltage_V=levels, threshold_V=threshold)
+
+
+def capture_crossings(times, values, wave, conversion):
+    result = {}
+    for label,(node,expected,direction) in crossing_schedule(wave,conversion).items():
+        lo = max(1,bisect_left(times,expected-1.5*PS))
+        hi = min(len(times),bisect_left(times,expected+1.5*PS)+1)
+        threshold = .5*wave["vdd_V"]
+        for right in range(lo,hi):
+            left = right-1
+            a,b = values[node][left],values[node][right]
+            if direction*(a-threshold)<0 <= direction*(b-threshold):
+                result[label] = crossing_record(node, expected, direction, [times[left],times[right]], [a,b], wave)
+                break
+        need(label in result, "Missing physical clock crossing: "+label)
+    return result
+
+
+def capture_decisions(times, values, wave, conversion):
+    result = {}
+    for trial in wave["conversions"][conversion]["trials"]:
+        bit = trial["bit"]
+        records = {}
+        for key, at in decision_schedule(trial).items():
+            right = bisect_left(times,at)
+            need(right < len(times) and times[0] <= at, "Decision outside the saved transient")
+            left = right if times[right] == at else right-1
+            ends = {node:[values[node][left],values[node][right]] for node in decision_nodes(bit)}
+            records[key] = decision_record(bit, at, [times[left], times[right]], ends, wave)
+        if bit == 1:
+            records["clock_crossings"] = capture_crossings(times,values,wave,conversion)
+        result[f"b{bit}"] = records
+    return result
+
+
+def verify_decision_witness(data, wave, conversion):
+    need(set(data) == {f"b{b}" for b in range(7)}, "Incomplete SAR decision inventory")
+    trials = wave["conversions"][conversion]["trials"]
+    need([t["bit"] for t in trials] == list(range(6,-1,-1)), "Unexpected SAR decision ordering")
+    for t,nxt in zip(trials[3:6],trials[4:7],strict=True):
+        need(abs(decision_schedule(t)["next_compare"]-nxt["compare_s"]) < 1e-19,
+             "Wrong next compare instant")
+    for trial in trials:
+        bit = trial["bit"]
+        got = data[f"b{bit}"]
+        schedule = decision_schedule(trial)
+        need(set(got) == set(schedule) | ({"clock_crossings"} if bit == 1 else set()),
+             "Incomplete decision timeline")
+        for label,at in schedule.items():
+            w = got[label]
+            need(w == decision_record(bit,at,w["trace_bracket_s"],w["bracket_voltage_V"],wave),
+                 "SAR decision voltage or timing disagrees with its captured endpoints")
+        if bit == 1:
+            crossings = got["clock_crossings"]
+            expected = crossing_schedule(wave,conversion)
+            need(set(crossings) == set(expected), "Missing physical compare/boost clock evidence")
+            for label,(node,at,sign) in expected.items():
+                w = crossings[label]
+                need(w == crossing_record(node,at,sign,w["trace_bracket_s"],w["bracket_voltage_V"],wave),
+                     "Clock crossing differs from measured endpoints")
+
+
+def capture_sample_path(rows, values, wave, settings, scorer):
+    pairs = node_pairs(settings)
+    names = {name for pair in pairs.values() for name in pair} | set(design.CONTROL_NODES)
+    times = scorer.validate_trace_arrays(values, names | set(WITNESS_NODES) | DECISION_NODES, wave["stop_s"], wave["strobe_s"])
+    for row in rows:
+        paths = {}
+        for edge, at in zip(EDGES, row["measured_edges_s"], strict=True):
+            bracket, samples, controls = None, None, None
+            if at is not None:
+                need(times[0] <= at <= times[-1], "Aperture outside the saved waveform")
+                right = bisect_left(times, at)
+                left = right if times[right] == at else right-1
+                bracket = [times[left], times[right]]
+                controls = {k:[values[k][left],values[k][right]] for k in design.CONTROL_NODES}
+                samples = {key: {channel:[values[name][left], values[name][right]]
+                                 for channel, name in zip(("positive_V", "negative_V"), pair, strict=True)}
+                           for key, pair in pairs.items()}
+            paths[edge] = sample_record(at, bracket, samples, wave, settings, row["target_diff_V"],
+                                        controls, row["conversion"], edge)
+        row["sample_path"] = paths
+        row["zero_witness"] = capture_zero(times,values,wave,settings,row["conversion"])
+        row["decision_witness"] = capture_decisions(times, values, wave, row["conversion"])
+        row["assist_witness"] = capture_witness(times, values, wave, row["conversion"], settings["study_mode"])
+
+
+def analyze(directory, facts, status):
+    _, old, _, source, _, _ = parent.stack()
+    source.base.run.__globals__["original"].verify_effective_scale((directory/"spectre.log").read_bytes())
+    inventory = status["raw_inventory"]
+    need(sum(item["bytes"] for item in inventory) <= parent.MAX_TOTAL, "Waveform inventory exceeds the case limit")
+    review = source.base.review
+    traces = [r for r in inventory if r["path"] in ("raw/tranResponse.tran", review.RAW_NAME)]
+    wave, settings = facts["wave"], facts["settings"]
+    selected = admitted_probes(settings)
+    need(len(traces) == 1 and selected <= {"time", *wave["saved_signals"]}, "Missing admitted voltage probes")
+    trace = traces[0]
+    parsed = review.safe_raw(directory, status, trace["path"].removeprefix("raw/"),
+                             parser=lambda p: review.parse_selected(p, required=selected, max_bytes=parent.MAX_FILE),
+                             max_bytes=parent.MAX_FILE)
+    need(parsed.sha256 == trace["sha256"] and parsed.sweep_names == ["time"]
+         and all(parsed.unit(k) == ("s" if k == "time" else "V") for k in selected), "Wrong transient or units")
+    for rail, expected in (("rhi",design.REF_HI),("rlo",design.REF_LO)):
+        trace=parsed.values[rail]
+        need(len(trace)==len(parsed.values["time"])>0 and all(math.isfinite(v) and abs(v-expected)<=1e-6 for v in trace),
+             "Reference voltage changed during the transient")
+    score = old.scoring.score_full(parsed.values, wave, source.score)
+    score["evaluation_authority"] = grid.case.SCHEMA
+    measures = parent.observe(parsed.values, wave, settings, source.score, old.full_pass(score))
+    capture_transients(measures["rows"], parsed.values, wave, settings, source.score)
+    capture_sample_path(measures["rows"], parsed.values, wave, settings, source.score)
+    measures["assist_clock_train"] = clock_train(parsed.values["time"], parsed.values, wave, settings["study_mode"])
+    save(directory/"measurements.json", measures)
+    fields = ("schema", "stage", "case_index", "array_task_id", "array_id", "approval_sha256",
+              "submission_sha256", "portable_sha256", "winner_sha256")
+    phase = {k: facts[k] for k in fields}
+    phase.update(job_id=facts["slurm_job_id"], transient_sha256=parsed.sha256, scoring=score,
+                 stage_case_pass=measures["stage_case_pass"], full_112gs_adc_pass=None,
+                 measurements_sha256=digest(directory/"measurements.json"))
+    save(directory/"phase_receipt.json", phase)
+
+
+def verify_sample_path(rows, facts):
+    """Recompute every archived reading and cross-check nodes measured by the native scorer."""
+    settings, wave = facts["settings"], facts["wave"]
+    for row in rows:
+        verify_witness(row, wave, settings["study_mode"])
+        verify_zero(row,wave,settings)
+        verify_decision_witness(row["decision_witness"], wave, row["conversion"])
+        paths = row["sample_path"]
+        need(set(paths) == set(EDGES), "Incomplete aperture inventory")
+        for edge, at in zip(EDGES, row["measured_edges_s"], strict=True):
+            path = paths[edge]
+            samples = None if at is None else {k: path["nodes"][k]["bracket_voltage"] for k in PATH_PAIRS}
+            expected = sample_record(at, path["trace_bracket_s"], samples, wave, settings, row["target_diff_V"],
+                                     path["fixture_bracket"], row["conversion"], edge)
+            need(expected == path, "Aperture measurements differ from the saved-grid evidence")
+            shared = {"hold": "primary_hold_at_" + edge}
+            if edge != "master":
+                shared["handoff"] = "handoff_at_" + edge
+            for key, label in shared.items():
+                native = row[label]
+                if at is None:
+                    need(native is None, "Unmeasured native aperture has a voltage")
+                else:
+                    need(native is not None and all(math.isclose(path["nodes"][key][field], native[field],
+                         abs_tol=1e-9, rel_tol=1e-10) for field in ("diff_V", "cm_V", "target_error_lsb", "cm_error_mV")),
+                         "Archived aperture disagrees with the original measurement")
+
+
+def verify_measurement_paths(measures, facts):
+    verify_clock_train(measures["assist_clock_train"], facts["wave"], facts["settings"]["study_mode"])
+    verify_sample_path(measures["rows"], facts)
+
+
+def verify_raw_readback(rows, raw_decisions, wave):
+    """Bind the retained P/N samples to the original scorer's endpoint decisions."""
+    need(len(rows) == len(raw_decisions) == len(wave["conversions"]) == 12, "Missing conversion readback")
+    scorer = parent.stack()[3].score
+    for conversion, (row, decision) in enumerate(zip(rows,raw_decisions,strict=True)):
+        need(row["conversion"] == decision["conversion"] == conversion, "Unordered decision readback")
+        bits = []
+        for bit in range(6,-1,-1):
+            v = row["decision_witness"][f"b{bit}"]["read"]["voltage_V"]
+            bits.append(scorer.classify(v[f"q{bit}p"],v[f"q{bit}n"],wave["vdd_V"]))
+        need(bits == decision["bits_msb_to_lsb"], "Saved decision rails disagree with original scorer")

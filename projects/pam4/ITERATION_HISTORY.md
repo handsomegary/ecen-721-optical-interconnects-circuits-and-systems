@@ -2,6 +2,7 @@
 
 ECEN 721 Project #6：224 Gb/s PAM4 ADC-based receiver front-end（AFE + 7 bit 112 GS/s TI-ADC + ±0.5 UI 差動 P/N skew 補償）。28 nm、VDD 0.9 V、原理圖層級，Spectre classic `+mt=1`。這份文件按時間整理每一輪改了什麼、核對到哪些數字、做了什麼決定，以及還沒過的關卡。數字一律照該輪原門檻判讀，沒有為了評分擬合或放寬門檻。
 
+- **全部版本的索引與共用原始碼庫**：[archive/](archive/)（[版本表](archive/VERSIONS.md)、機器可讀的 [versions.json](archive/versions.json)、離線驗證與還原工具 `archive/control/archive.py`）
 - 代表性的重現組（控制、輸入、紀錄）：[campaigns/ti112_readsplit_pair_20261218](campaigns/ti112_readsplit_pair_20261218/)
 - 較早的逐日工程筆記：[ENGINEERING_JOURNAL.md](ENGINEERING_JOURNAL.md)
 - 「已公開」欄有連結的是本 repo 裡有完整套件與結果的批次；寫「本表」的批次，這裡的一列就是公開紀錄（原始套件與量測留在核准的位置）。

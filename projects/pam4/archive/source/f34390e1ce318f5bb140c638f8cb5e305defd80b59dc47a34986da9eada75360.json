@@ -1,0 +1,25 @@
+{
+  "control": {
+    "array": "817838",
+    "report_sha256": "e307bd78edf5eb332293258bc18be7e199b8523c202d6b9c5f3adb822c7027f3",
+    "schema": "pam4_ti112_handoff_target_acct2_tt_20261204",
+    "arm": "BOTH",
+    "main_parallel": 2,
+    "low_parallel": 1
+  },
+  "strong": {
+    "array": "827610",
+    "report_sha256": "e362433f4c3fedd220ed8f34cae72aa5308c31ca3306b5b6a67bd8a8b8137058",
+    "schema": "pam4_ti112_secondary_acquisition_acct2_tt_20261207",
+    "arm": "STRONG",
+    "main_parallel": 4,
+    "low_parallel": 2
+  },
+  "prior_dummy_recovery": {
+    "array": "831265",
+    "merge_sha256": "e8d6afaf0e8dfb8aa044205dd5963d3a6c1496ed9bb84fafbaf36d588953f4af",
+    "analysis_sha256": "4e187016f3446e10f23e71824f554ea8884c18b929af110483f340a7daa91bb3",
+    "matched_conversions_per_arm": 288,
+    "registered_outside_one": {"STRONG":42,"PARK":96,"ANTI":96,"SYNC":96}
+  }
+}

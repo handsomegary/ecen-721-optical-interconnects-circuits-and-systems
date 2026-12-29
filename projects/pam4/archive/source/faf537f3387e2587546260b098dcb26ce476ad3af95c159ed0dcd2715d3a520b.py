@@ -1,0 +1,149 @@
+"""Exercise the complete CML measurement join using retained and synthetic voltage evidence."""
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+from uuid import uuid4
+
+import admission
+import compare_study as cmp
+import study_design as design
+from submit_study import evidence_sha256
+
+
+def write(path, value):
+    data = (json.dumps(value,separators=(",",":"),allow_nan=False)+"\n").encode("utf-8")
+    path.write_bytes(data)
+    return cmp.sha256(data).hexdigest()
+
+
+class PairedStudy(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from test_study_run import synthetic_decisions
+        parent = Path(tempfile.gettempdir()).resolve(strict=True)
+        cls.root = parent/("pam4-cml-b2-pair-"+uuid4().hex)
+        cls.root.mkdir()
+        if cls.root.resolve(strict=True).parent != parent:
+            raise ValueError("Redirected paired test directory")
+        cls.addClassCleanup(shutil.rmtree,cls.root)
+        cls.pkg = cls.root/cmp.HERE.name
+        cls.pkg.mkdir()
+        cls.control = Path(os.environ.get("PAM4_CONTROL_REPORT",
+            cmp.HERE.parent/(cmp.PARENT+"_RESULTS")/"collect_834577"/"study_report.json"))
+        native = cmp.early_reader().reader().native_reader()
+        cmp.b2_reader()  # Bind both installed readers before substituting the synthetic package path.
+        orig = native.pinned(cls.control,cmp.CONTROL)
+        cls.path = cls.root/"study_report.json"
+        auth = native.read(cmp.HERE/"AUTHORIZATION.json")
+        auth_sha = write(cls.pkg/"AUTHORIZATION.json",auth)
+        manifest = cls.pkg/"SHA256SUMS.txt"
+        manifest.write_bytes((auth_sha+"  AUTHORIZATION.json\n").encode("ascii"))
+        cls.decision = dict(execute=True,source_array="834782",report_sha256="1"*64,paired_sha256="2"*64)
+        d_sha = evidence_sha256(cls.decision)
+        approval = write(cls.root/"approval.json",dict(approved=True,admission_834782=cls.decision,admission_sha256=d_sha))
+        submission = write(cls.root/"submission.json",dict(state="accepted",job_id="980000",admission_sha256=d_sha,
+                                                          approval_sha256=approval))
+        groups,cases={},[]
+        for i,old in enumerate(orig["cases"]):
+            _,h = divmod(i,3)
+            job = str(980001+i)
+            src = cls.control.parent/f"case-{i}"
+            dst = cls.root/f"case-{i}"
+            dst.mkdir()
+            def load(name):
+                return native.read(src/(name+".json"))
+            _,meta = design.build(i)
+            spec = meta["diagnostic"]["case"]
+            facts = load("case")
+            facts.update(campaign_schema=cmp.HERE.name.lower(),array_id="980000",slurm_job_id=job,
+                         settings=meta["diagnostic"],wave=meta["wave"],portable_sha256=meta["portable_sha256"],
+                         approval_sha256=approval,submission_sha256=submission)
+            facts_sha = write(dst/"case.json",facts)
+            run = load("run_status")
+            run.update(format=cmp.HERE.name.lower(),case_id=cmp.HERE.name.lower()+"_"+str(i),slurm_job_id=job,
+                       case_sha256=facts_sha,design_source_sha256=native.sha(manifest))
+            run_sha = write(dst/"run_status.json",run)
+            phase = load("phase_receipt")
+            m = load("measurements")
+            m["case"] = spec
+            for row in m["rows"]:
+                n = row["conversion"]
+                bits = phase["scoring"]["raw_decisions"][n]["bits_msb_to_lsb"]
+                row["decision_witness"] = synthetic_decisions(meta["wave"],n,bits=bits)
+            mpin = write(dst/"measurements.json",m)
+            phase.update(array_id="980000",job_id=job,portable_sha256=meta["portable_sha256"],approval_sha256=approval,
+                         submission_sha256=submission,measurements_sha256=mpin)
+            ppin = write(dst/"phase_receipt.json",phase)
+            retired = load("retirement_receipt")
+            retired["output_sha256"].update({"case.json":facts_sha,"run_status.json":run_sha,
+                                             "measurements.json":mpin,"phase_receipt.json":ppin})
+            rpin = write(dst/"retirement_receipt.json",retired)
+            write(dst/"raw_cleanup_complete.json",dict(retirement_sha256=rpin))
+            c = dict(old)
+            c.update(auth["controls"][str(i)],design=spec,array_id="980000",job_id=job,
+                     portable_sha256=meta["portable_sha256"],measurements_sha256=mpin,phase_sha256=ppin,
+                     retirement_sha256=rpin,rows=[dict(a,**b) for a,b in zip(old["rows"],m["rows"],strict=True)])
+            cases.append(c)
+            groups.setdefault(spec["hardware_group"],{})[cmp.HISTORIES[h]]=i
+        cls.report = dict(orig,schema=cmp.HERE.name.lower(),cases=cases,control_array="834577",control_report_sha256=cmp.CONTROL,
+                          hardware_groups=[dict(hardware_group=k,histories=v,complete=True,diagnostic_only=True,stage_group_pass=False)
+                                           for k,v in groups.items()], predecessor_comparison_sha256=cmp.PAIR,
+                          accepted_arrays={"A":"980000"},authorization_sha256=auth_sha,manifest_sha256=native.sha(manifest),
+                          approval_sha256=approval,submission_sha256=submission,admission_834782=cls.decision,admission_sha256=d_sha)
+        cls.pin = write(cls.path,cls.report)
+
+    def paired(self,path=None,pin=None):
+        with patch.object(cmp,"HERE",self.pkg),patch.object(admission,"verified_decision",return_value=self.decision):
+            return cmp.compare(path or self.path,pin or self.pin,self.control)
+
+    def test_frozen_control_and_complete_trial(self):
+        r = self.paired()
+        self.assertEqual((r["matched_conversions"],r["fully_comparable_apertures"],len(r["case_gates"])),(288,576,48))
+        self.assertEqual(r["overall"]["transitions"]["register"],
+                         {"within_one_to_within_one":247,"over_one_to_over_one":40,"unresolved_to_unresolved":1})
+        self.assertEqual(r["overall"]["arms"][cmp.NEW]["dac_67ps_cm_mV"]["outside_limit"],0)
+        self.assertEqual(len(r["fixed_control_cohorts"]["early_off_regressions_16"]["members"]),16)
+        self.assertEqual(len(r["fixed_control_cohorts"]["persistent_42_96"]["members"]),24)
+        self.assertEqual(r["fixed_control_cohorts"]["persistent_42_96"]["paired"]["transitions"]["reg_b1"],
+                         {"wrong_to_wrong":24})
+        self.assertFalse(r["control_original_b1_analog_available"])
+        self.assertIsNone(r["slots"][0]["control_original_b1_clock"])
+        self.assertAlmostEqual(r["slots"][0]["trial_original_b1_clock"]["original_rise"]["time_s"]*1e12,453.5)
+        self.assertEqual(r["new_wrong_from_within_one"],[])
+        self.assertIsNone(r["full_112gs_adc_pass"])
+        self.assertIsNone(r["stage_frontend_pass"])
+
+    def test_phase_and_source_binding(self):
+        path = self.root/"case-0"/"phase_receipt.json"
+        real = path.read_bytes()
+        try:
+            path.write_bytes(real+b" ")
+            with self.assertRaisesRegex(ValueError,"digest"):
+                self.paired()
+        finally:
+            path.write_bytes(real)
+        c = self.report["cases"][0]
+        with patch.dict(c,control_sha256="0"*64):
+            path = self.root/"unbound.json"
+            h = write(path,self.report)
+            with self.assertRaisesRegex(ValueError,"Wrong control"):
+                self.paired(path,h)
+
+    def test_bit_repair_and_regressions(self):
+        def result(target,old,new,old_raw,new_raw):
+            def arm(code,raw):
+                return {"target_code":target,"registered_error":None if code is None else code-target,
+                        "comparator_error":None,"raw_bits_msb_to_lsb":[None]*5+[raw,None]}
+            return cmp.changes({"target_code":target,"arms":{cmp.OLD:arm(old,old_raw),cmp.NEW:arm(new,new_raw)}})
+        self.assertEqual(result(85,87,86,1,1)["tolerance_repair"],"b0_only_tolerance_repair")
+        fixed = result(42,40,42,0,1)
+        self.assertEqual(fixed["tolerance_repair"],"b1_corrected_raw_and_registered")
+        self.assertTrue(fixed["raw_and_registered_b1_both_wrong_to_correct"])
+        self.assertEqual(result(42,40,42,0,None)["tolerance_repair"],"registered_b1_corrected_without_raw_confirmation")
+        self.assertEqual(result(42,41,46,0,0)["transitions"]["register"],"within_one_to_over_one")
+        self.assertEqual(result(42,41,None,0,None)["transitions"]["register"],"within_one_to_unresolved")
+

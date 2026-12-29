@@ -1,0 +1,1205 @@
+{
+  "format": "pn_skew_phase_A_plan_v1",
+  "date": "2026-11-11",
+  "status": "PILOT_AUTHORIZED_BY_USER_REMAINING_CASES_PENDING",
+  "submitted": false,
+  "source_lineage": "genuine_r5_late1_cml2_late1",
+  "symbol_rate_Hz": 112000000000.0,
+  "UI_s": 8.928571428571428e-12,
+  "maximum_abs_skew_s": 4.464285714285714e-12,
+  "mean_PN_delay_s": 0,
+  "clock_shift_s": 0,
+  "P_delay_s": "delta/2",
+  "N_delay_s": "-delta/2",
+  "controller_present": false,
+  "physical_compensator_present": false,
+  "new_device_or_frontend_geometry_changes": false,
+  "case_count": 105,
+  "cases": [
+    {
+      "case_id": "quiet_delta_zero",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m500",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m450",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.45,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m400",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.4,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m350",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.35,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m300",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.3,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m250",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.25,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m200",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.2,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m150",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.15,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m100",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.1,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_m050",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": -0.05,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p050",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.05,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p100",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.1,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p150",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.15,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p200",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.2,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p250",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.25,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p300",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.3,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p350",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.35,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p400",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.4,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p450",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.45,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "quiet_delta_p500",
+      "phase": "A_quiet_characterization",
+      "kind": "pam4_noiseless",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "purpose": "uncorrected fixed-mean P/N skew; original r5 data/clocks/frozen FFE; no physical compensator"
+    },
+    {
+      "case_id": "tone_dm_f1000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f1000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f1000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f1000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f1000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f1000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f28000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f28000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f28000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f28000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f28000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f28000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f56000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f56000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f56000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f56000000000_delta_m0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": -0.5,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f56000000000_delta_0",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_cm_f56000000000_delta_0p5",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0.5,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.001,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "small-signal diagnostic normalized by1mV peak modal stimulus; not a course amplitude or noise requirement"
+    },
+    {
+      "case_id": "tone_dm_f1000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_dm_f1000000000_delta_0"
+    },
+    {
+      "case_id": "tone_cm_f1000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 1000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        2.08e-08
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_cm_f1000000000_delta_0"
+    },
+    {
+      "case_id": "tone_dm_f28000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_dm_f28000000000_delta_0"
+    },
+    {
+      "case_id": "tone_cm_f28000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 28000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_cm_f28000000000_delta_0"
+    },
+    {
+      "case_id": "tone_dm_f56000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_dm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_dm_f56000000000_delta_0"
+    },
+    {
+      "case_id": "tone_cm_f56000000000_delta_0_half_amplitude",
+      "phase": "B_mixed_mode_probe",
+      "kind": "tone_cm",
+      "delta_ui": 0,
+      "noise_seed": null,
+      "frequency_Hz": 56000000000.0,
+      "tone_peak_V": 0.0005,
+      "pwl_samples_per_tone_cycle": 128,
+      "measurement_window_s": [
+        8e-10,
+        1.8e-09
+      ],
+      "purpose": "Predeclared 0.5mV/1mV linearity check; not a course amplitude spec",
+      "linearity_reference_case_id": "tone_cm_f56000000000_delta_0"
+    },
+    {
+      "case_id": "noise_1001_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1001,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1001_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1001,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1001_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1001,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1002_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1002,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1002_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1002,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1002_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1002,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1003_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1003,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1003_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1003,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1003_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1003,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1004_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1004,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1004_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1004,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1004_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1004,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1005_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1005,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1005_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1005,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1005_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1005,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1006_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1006,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1006_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1006,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1006_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1006,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1007_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1007,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1007_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1007,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1007_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1007,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1008_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1008,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1008_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1008,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1008_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1008,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1009_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1009,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1009_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1009,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1009_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1009,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1010_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1010,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1010_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1010,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1010_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1010,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1011_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1011,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1011_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1011,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1011_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1011,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1012_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1012,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1012_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1012,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1012_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1012,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1013_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1013,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1013_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1013,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1013_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1013,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1014_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1014,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1014_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1014,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1014_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1014,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1015_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1015,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1015_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1015,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1015_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1015,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1016_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1016,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1016_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1016,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1016_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1016,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1017_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1017,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1017_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1017,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1017_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1017,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1018_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1018,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1018_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1018,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1018_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1018,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1019_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1019,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1019_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1019,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1019_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1019,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1020_delta_0",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0,
+      "noise_seed": 1020,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1020_delta_m0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": -0.5,
+      "noise_seed": 1020,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    },
+    {
+      "case_id": "noise_1020_delta_0p5",
+      "phase": "C_paired_20_seed_characterization",
+      "kind": "pam4_noise",
+      "delta_ui": 0.5,
+      "noise_seed": 1020,
+      "purpose": "same original validation pattern and frozen FFE; paired noise seed, not a new independent data holdout"
+    }
+  ],
+  "resources": {
+    "cpus_per_case": 6,
+    "engine": "APS;+mt=6; explicitly requested by user for Olympus pilot; historical classic equivalence not assumed",
+    "slurm_memory_GiB": 16,
+    "slurm_time_hours": 4,
+    "spectre_timeout_seconds": 10800,
+    "max_user_CPUs_per_job": 6,
+    "max_user_wall_hours_per_job": 12,
+    "array_concurrency": 1,
+    "authorization_valid_through_America_Chicago": "2026-12-31",
+    "latest_allowed_finish_utc": "2027-01-01T06:00:00Z",
+    "runtime_history_only": {
+      "original_r5_VM_noiseless_wall_seconds": 3293.444,
+      "original_r5_VM_noise_wall_seconds": 4139.794,
+      "cpu_count_unknown": true
+    },
+    "estimate": "Historical wall times are not an Olympus speed claim. Run only index0 pilot first; measure Spectre+analysis wall/CPU/MaxRSS before approving more. Budget up to4h/job; no completion-time guarantee."
+  },
+  "phase_counts": {
+    "A_quiet_characterization": 21,
+    "B_mixed_mode_probe": 24,
+    "C_paired_20_seed_characterization": 60
+  },
+  "operator_order": [
+    "Read source audit and proposed engineering gates; pilot authorized, remaining cases and numeric gates pending.",
+    "OnOlympus only, admit genuine originalr5 decks/frozen/source scripts and unchanged existing private models. Stop on mismatch.",
+    "Bind recorded userauthorization to exactplan+admission hashes using native/authorize_pilot.py; do not ask again to approve the same pilot.",
+    "Claude submits onlyindex0 with6CPU and+aps+mt=6. Review model/tool/source/measurement integrity, engine differences and runtime.",
+    "Approve bounded quiet/mixed-mode/20-seed cases asappropriate. Noautomaticresubmission.",
+    "Select physicalarchitecture onlyaftermodel/characterization review and obtainuserapproval beforeanytransistordesign orparametersweep."
+  ],
+  "measurement_policy": {
+    "frozen": true,
+    "original_r5_train_seed": 2026101301,
+    "original_r5_validation_seed": 2026101302,
+    "training_symbols": 1024,
+    "validation_symbols": 2048,
+    "FFE_windows": 2032,
+    "frozen_r5_sha256": "4cda4c9ec967f2af4bf4f89eacdd1beae372668877c358cf6aa26092597482eb",
+    "fit_or_per_skew_alignment_allowed": false,
+    "physical_ADC_complete": false,
+    "native_stimulus_overlay_separate_from_path_only_migration": true,
+    "final_independent_holdout_not_part_of_this_characterization": true
+  },
+  "retention": {
+    "retain_inputs_models_at_existing_private_location": true,
+    "keep_measurement_json_held_samples_and_short_clips_on_Olympus": true,
+    "raw_waveform_download_allowed": false,
+    "new_Olympus_case_raw_retirement_after_complete_metrics": true,
+    "delete_existing_VM_data_allowed": false,
+    "PDK_model_license_copy_or_GitHub_publish_allowed": false
+  },
+  "known_gaps": [
+    "Actualgenuiner5 frozen.json body andoriginal-deck paths must be admittedonOlympus; R7detectors mustnot substitute.",
+    "416PAM4historicalreproducibility count isuser-reported; local416audit belongs toLDO, sonot admittedas PAM4evidence.",
+    "Actualr3mixed-modetransfer and PNskewcharacterization arenot yetsimulated.",
+    "PhysicalPNcorrection network andcomplete7bit112GS/sADC donot yetexist."
+  ],
+  "phase_indices": {
+    "A_quiet_characterization": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "B_mixed_mode_probe": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "C_paired_20_seed_characterization": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104
+    ]
+  }
+}

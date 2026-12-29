@@ -1,0 +1,76 @@
+{
+  "analysis_kind": "offline_mathematical_and_illustrative_linear_behavior_only",
+  "not_actual_r3_or_r5_link_simulation": true,
+  "no_simulator_or_PDK": true,
+  "baud_Hz": 112000000000.0,
+  "UI_s": 8.928571428571428e-12,
+  "signal_Nyquist_Hz": 56000000000.0,
+  "sample_interval_s": 5.580357142857143e-13,
+  "samples_per_UI": 16,
+  "fixed_extra_common_latency_s": 1.7857142857142857e-11,
+  "skew_convention": "P=tau0+delta/2; N=tau0-delta/2; average fixed",
+  "scoring_timing": "ONE fixed known tau0 and detector phase for all skews; no per-skew xcorr/alignment",
+  "common_mode_V": 0.6,
+  "PAM4_levels_differential_V": [
+    -0.3,
+    -0.09999999999999999,
+    0.09999999999999999,
+    0.3
+  ],
+  "seed": 20261111,
+  "splits": [
+    {
+      "role": "training",
+      "symbols": 1024,
+      "stream_id": "seed:20261111/spawn:0",
+      "seed_state": [
+        4084527128,
+        4009864404,
+        1639212715,
+        3722273737
+      ],
+      "sha256": "e8e2648ba9f673e745f529667dbee513dcfd503c2539070854927ce5fc1ddb91"
+    },
+    {
+      "role": "validation",
+      "symbols": 512,
+      "stream_id": "seed:20261111/spawn:1",
+      "seed_state": [
+        1666646064,
+        3986624878,
+        790802938,
+        3308178058
+      ],
+      "sha256": "f8bc5e120bc33f2384c304312e21b0cd9a61dec9ffd3a67fb74abd497a102f5c"
+    },
+    {
+      "role": "test",
+      "symbols": 1024,
+      "stream_id": "seed:20261111/spawn:2",
+      "seed_state": [
+        2063570561,
+        467039204,
+        1394328238,
+        1251319250
+      ],
+      "sha256": "0c828f27a5fe7090c889e7f92785f2cfef0b31e288247e6822e57933eaff8ee3"
+    }
+  ],
+  "response": {
+    "kind": "illustrative_unity_matched_branches"
+  },
+  "training_mode": "illustrative_model_train_only_at_zero_skew; validation_only_ridge_selection",
+  "noise": "none supplied; no invented measured noise, sigma, bandwidth or 20-seed noise claims",
+  "ADC": "not modeled; no ADC bit-depth or BER qualification",
+  "threshold_policy": "numerical tolerances and any later acceptance thresholds are proposed engineering criteria, not course specifications",
+  "oracle_scope": "exact known delta; ideal independent inverse P/N delays including an advance; same frozen FFE; mathematical bound only, no physical compensation claim",
+  "implementation_sha256": {
+    "pn_skew.py": "fba892845a76019a908667dfc2fd9ee10cb3892ef1954c5e484ec4b10157a1b8",
+    "run_offline_analysis.py": "f9b272eee8d93cbb97445fc4efd7fa644edfd61fa3e10089ccd6db89390e0165"
+  },
+  "versions": {
+    "numpy": "2.5.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

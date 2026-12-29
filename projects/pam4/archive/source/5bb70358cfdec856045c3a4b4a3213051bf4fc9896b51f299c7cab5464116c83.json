@@ -1,0 +1,66 @@
+{
+  "schema": "pam4_sar7_b1_rawdrive_v1",
+  "authorization": {
+    "schema": "pam4_sar7_tt_goal_authorization_v1",
+    "user_quote": "先至少修到TT過吧",
+    "source_note": "20261118T1345_user_sar7_until_tt_pass.md",
+    "source_note_sha256": "9ff230bfd418b0c27d153e7b62f4998b5d82ddf34a9364ee7cf05aa5d2a7935a",
+    "starts_utc": "2026-11-18T19:45:00Z",
+    "no_expiry": true,
+    "scope": "Serial short SAR7 work toward frozen full 1.75 GS/s TT pass; one local case21 b1 raw-drive fixture in this packet",
+    "supersedes_option1_two_job_limit": true,
+    "max_solver_cases_this_packet": 1,
+    "max_accepted_slurm_jobs": 1,
+    "cpus_this_job": 1,
+    "max_concurrent_sar7_jobs": 1,
+    "c2_temporary_throttle": {
+      "job": 761525,
+      "original": 5,
+      "temporary": 4,
+      "restore": 5
+    },
+    "full_adc_packet_requires_local_pass": true,
+    "excluded": [
+      "C1/C2 long tests",
+      "multi-CPU or concurrent SAR jobs",
+      "PVT",
+      "112 GS/s integration",
+      "other projects"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "sar7_27_tt_b1_raw_drive_local",
+      "stage": "local_b1_raw_drive_fixture",
+      "parent_job": "761700",
+      "parent_manifest_sha256": "40a490ab88adfb1bbc370e52f80ced9bfd7954f5be56e3adc93dfcb8f51d650b",
+      "parent_deck_sha256": "532f9e8f79e9d4c9f668080a76a74b63b9681a01115f16703bc79e12754f70ec",
+      "parent_summary_sha256": "7b93590f85c18b85b1cca6dae343d5e550d7b582d3922ee01a3fdb57a1eea851",
+      "case24_summary_sha256": "51577d182a51b4142ca73b1dd7419dcf14a8bbb15f5c0a99e877ab5fee86ed1e",
+      "case25_summary_sha256": "ea938c9f28eddf1eca6ad951a54088ce190c9ed86c60518aa9d08e99ee6a99e8",
+      "case26_summary_sha256": "5e02fc2a19bbde757ec52b049f482d08f036873a3265c9559ac56f69824d7864",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replaced_comparator_bit": 1,
+      "raw_output_inverter_parallel_multiplicity": 2,
+      "original_b1_compare_ps": 453.5,
+      "original_read_ps": [
+        497.5,
+        552.0
+      ],
+      "local_readout_ps": 565.0,
+      "full_adc_screen_applicable": false,
+      "automatic_followup": false
+    }
+  ]
+}

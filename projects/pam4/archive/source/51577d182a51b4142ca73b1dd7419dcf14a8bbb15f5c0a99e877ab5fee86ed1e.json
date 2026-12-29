@@ -1,0 +1,513 @@
+{
+  "adc_screen_applicable": false,
+  "adc_screen": "not_applicable",
+  "adc_screen_pass": null,
+  "trials": [
+    {
+      "index": 0,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8952833259935304,
+          0.003259796726898403
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.17528332599353036
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 33.00000000002031,
+      "stable_expected_rail_ps": 33.00000000002031,
+      "reset": {
+        "at_s": 4.4349999999999997e-10,
+        "raw_pair_V": [
+          -0.00818280932882931,
+          -0.012333482514588611
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993920758031494,
+          0.8992898475981074
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 1,
+      "role": "target",
+      "mode": "control_positive",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8544528552921242,
+          0.03241124232554306
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.13445285529212414
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 39.82142857144247,
+      "stable_expected_rail_ps": 39.82142857144247,
+      "reset": {
+        "at_s": 1.0149285714285715e-09,
+        "raw_pair_V": [
+          -0.00817092536545299,
+          -0.012306079119655117
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993921763044546,
+          0.8992903849184346
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 4.773959005888173e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.00024729540375056924,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 2,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8953556147313728,
+          0.003163905099975235
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.17535561473137273
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 32.89285714304431,
+      "stable_expected_rail_ps": 32.89285714304431,
+      "reset": {
+        "at_s": 1.5863571428571428e-09,
+        "raw_pair_V": [
+          -0.008170667131415985,
+          -0.0123046806681989
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993920481675554,
+          0.8992902307921674
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 3,
+      "role": "target",
+      "mode": "control_negative",
+      "expected_onset_polarity": 0,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.024128846725725156,
+          0.8671067888194502
+        ],
+        "classification": 0,
+        "matches_onset": true,
+        "rail_margin_V": 0.14710678881945016
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 38.964285714364756,
+      "stable_expected_rail_ps": 38.964285714364756,
+      "reset": {
+        "at_s": 2.157785714285714e-09,
+        "raw_pair_V": [
+          -0.00817673603260418,
+          -0.01231888438102461
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.899392029341292,
+          0.8992900108606056
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 4.9960036108132044e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0001483772419016427,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 4,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8953562485700476,
+          0.0031635112166548663
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.1753562485700475
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 32.785714285499054,
+      "stable_expected_rail_ps": 32.785714285499054,
+      "reset": {
+        "at_s": 2.7292142857142856e-09,
+        "raw_pair_V": [
+          -0.00817621735367721,
+          -0.012318085879190003
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.899392118165504,
+          0.8992901460310432
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 5,
+      "role": "target",
+      "mode": "dynamic",
+      "expected_onset_polarity": 0,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.12039795100123285,
+          0.7016644277538597
+        ],
+        "classification": null,
+        "matches_onset": false,
+        "rail_margin_V": null
+      },
+      "stable_expected_42_to_44": false,
+      "first_expected_rail_ps": null,
+      "stable_expected_rail_ps": null,
+      "reset": {
+        "at_s": 3.300642857142857e-09,
+        "raw_pair_V": [
+          -0.008169493688148084,
+          -0.01230219814789793
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993921317172137,
+          0.8992903820750779
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 4.440892098500626e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0002969699585544383,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 6,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8953555966299344,
+          0.0031643979812077806
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.17535559662993427
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 32.9285714280763,
+      "stable_expected_rail_ps": 32.9285714280763,
+      "reset": {
+        "at_s": 3.872071428571428e-09,
+        "raw_pair_V": [
+          -0.008172709253271699,
+          -0.012309754167366078
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993920309598807,
+          0.8992901292190443
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 7,
+      "role": "target",
+      "mode": "onset_held",
+      "expected_onset_polarity": 0,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.0306599684669348,
+          0.8571748118112276
+        ],
+        "classification": 0,
+        "matches_onset": true,
+        "rail_margin_V": 0.13717481181122748
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 39.500000000159766,
+      "stable_expected_rail_ps": 39.500000000159766,
+      "reset": {
+        "at_s": 4.4435e-09,
+        "raw_pair_V": [
+          -0.008182935717234751,
+          -0.01233302686032567
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993920240509928,
+          0.8992898051979118
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 225,
+      "maximum_input_reconstruction_error_V": 4.9960036108132044e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 2.1682655670929307e-13,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 8,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8953554905585225,
+          0.0031644643948472813
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.1753554905585224
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 32.82142857222904,
+      "stable_expected_rail_ps": 32.82142857222904,
+      "reset": {
+        "at_s": 5.014928571428571e-09,
+        "raw_pair_V": [
+          -0.008172076268269015,
+          -0.012308497684883339
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993921388310763,
+          0.8992903081627395
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 9,
+      "role": "target",
+      "mode": "dynamic_mirror",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.342768214689369,
+          0.40508183429189876
+        ],
+        "classification": null,
+        "matches_onset": false,
+        "rail_margin_V": null
+      },
+      "stable_expected_42_to_44": false,
+      "first_expected_rail_ps": null,
+      "stable_expected_rail_ps": null,
+      "reset": {
+        "at_s": 5.5863571428571424e-09,
+        "raw_pair_V": [
+          -0.008169480057195942,
+          -0.012302425853437363
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993921141139665,
+          0.8992903491575653
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 8.104628079763643e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.00029696995791950176,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 10,
+      "role": "guard",
+      "mode": "guard",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8953561319993305,
+          0.0031642117302962316
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.17535613199933042
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 32.71428571638178,
+      "stable_expected_rail_ps": 32.71428571638178,
+      "reset": {
+        "at_s": 6.157785714285714e-09,
+        "raw_pair_V": [
+          -0.008176913516016784,
+          -0.012319029588060512
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993920122643396,
+          0.8992899748382734
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 0.0,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0,
+      "interpolated_knot_error_is_diagnostic_only": true
+    },
+    {
+      "index": 11,
+      "role": "target",
+      "mode": "onset_held_mirror",
+      "expected_onset_polarity": 1,
+      "original_read_delay_ps": 44,
+      "raw_at_read": {
+        "pair_V": [
+          0.8356530585562686,
+          0.044230655405990096
+        ],
+        "classification": 1,
+        "matches_onset": true,
+        "rail_margin_V": 0.1156530585562685
+      },
+      "stable_expected_42_to_44": true,
+      "first_expected_rail_ps": 40.78571428846778,
+      "stable_expected_rail_ps": 40.78571428846778,
+      "reset": {
+        "at_s": 6.7292142857142855e-09,
+        "raw_pair_V": [
+          -0.008175354571007607,
+          -0.012316105638190498
+        ],
+        "clock_V": 0.0,
+        "internal_xy_V": [
+          0.8993921236424616,
+          0.8992901775237755
+        ],
+        "pass": true
+      },
+      "input_reconstruction_native_samples": 224,
+      "maximum_input_reconstruction_error_V": 5.10702591327572e-15,
+      "input_reconstruction_valid": true,
+      "maximum_interpolated_knot_error_V": 0.0001483772516237547,
+      "interpolated_knot_error_is_diagnostic_only": true
+    }
+  ],
+  "controls": {
+    "required": 8,
+    "stable_expected_by_42": 8,
+    "reset_valid": 12,
+    "input_valid": 12,
+    "valid": true
+  },
+  "replay": {
+    "original_missing_reproduced": true,
+    "maximum_original_pair_error_V": 4.936287606283063e-05,
+    "mirror_missing_corroborated": false,
+    "maximum_mirror_pair_error_V": 0.35894557594055354
+  },
+  "outcome": "input_history_separation_one_polarity",
+  "onset_held_separation": true,
+  "mirror_corroborated": false,
+  "limits": [
+    "Ideal stiff replay removes live input source impedance and loading feedback; matching is required before causal interpretation",
+    "Observed rails use original20/80 thresholds; first crossing and sampled stability through+44 are separate",
+    "Dynamic onset sign is a diagnostic reference, not an ADC correctness claim; no full-SAR pass is asserted"
+  ],
+  "schema": "pam4_sar7_input_history_v1",
+  "case": {
+    "case_id": "sar7_24_tt_b1_input_history",
+    "corner": "tt",
+    "diagnostic_bit": 1,
+    "source_conversion": 8,
+    "physical_parent_job": "761986",
+    "adc_scoring_applicable": false
+  },
+  "slurm_job_id": "762706",
+  "execution_files_sha256": {
+    "bench.scs": "c49f4ffde1c0716349008c5390edcb2d20204c4b711d5e49a28dd0289d99dac7",
+    "case.json": "b76d6f11164c9bb1143631753f0dc5e8c9bd096420a138b064c72b71594ed87d",
+    "run_status.json": "904f36093fcf464fa9fa6b96f9af7f56277d319c1239c4b2c46fd1698f873742",
+    "execution_intent.json": "80cf973adb46a4aa06ce7ab314e8ceb9c05e71c9bbd317c406f4fcab3501ca72",
+    "spectre.log": "10d68d0128d256a20825fcf944a0a11435a41d35a42bd377e3f07b9e2ab3ff19",
+    ".study_owned": "777ff9ef7e34dc211409cf2a3b613f6e7cd3a3d6675dac944f63b3c17a1722c0"
+  },
+  "tran_sha256": "b685cd0a0236f7f927de57e95d40d1b1d9db818cfdc6c4d1d1d71cbf466262a1",
+  "input_trace_sha256": "f5d47dd5aacaf557c0b387329b28560a4318fffda3e1d9bbd94385675d90fa08",
+  "portable_deck_sha256": "0cb5e23f81afd3cac69c853a94d7a8c978e451f124efbb96a47023158085e4d2",
+  "manifest_sha256": "c31364fad5a4c8340d5972288cc984798cd3219eed0a62adea935b0b435c84d4",
+  "authorization_sha256": "e51df1a02feee628a0296045f217c37b87c45dedc3088cee97c5130a96f19612",
+  "source_summary_sha256": "6139242337932516bf32d938f7ed19fe176cbc1b116869641c66e461ce835bae",
+  "source_tran_sha256": "04d0f9ce086b8c49b9961f5dba00f2f95ad44c28b204f986bf02414843a1e9c9",
+  "parent_manifest_sha256": "f98875b1a3f79f86469668c8048730f0a32a12e7286d4a60cffef0c2db872381",
+  "parent_deck_sha256": "ae60badd4499e1b572cfe3aada353a3f62b0ac78578a1142809f071f22b2518b",
+  "solver_seconds": 350.6928820218891,
+  "raw_bytes": 119986167,
+  "adc_scoring_applicable": false,
+  "selected_nodes": [
+    "XCMP1.x",
+    "XCMP1.y",
+    "clk1",
+    "diag_n",
+    "diag_p",
+    "q1n",
+    "q1p",
+    "time"
+  ],
+  "psf_parse_count": 1
+}

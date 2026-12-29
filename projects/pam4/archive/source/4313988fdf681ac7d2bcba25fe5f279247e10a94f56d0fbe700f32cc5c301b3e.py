@@ -1,0 +1,143 @@
+"""Synthetic timing fixtures only. These are not accepted simulator results."""
+from bisect import bisect_left
+from copy import deepcopy
+from types import SimpleNamespace
+from unittest.mock import patch
+import sys
+import unittest
+
+import release_witness as release
+
+
+STEP = 2.5e-13
+TARGETS = (64, 0, 127, 31, 96, 63, 65, 85, 42, 1, 126, 64)
+
+
+def fixture(mode="HDLOW", index=1, offset=6.76536e-18):
+    account = "first" if mode in ("HDLOW", "TGONLY") else "second"
+    def spec(k):
+        return dict(study_mode=mode, study_account=account, study_stage="A",
+                    index=k, group_index=k//3, stimulus=("plateau","alternate","multilevel")[k%3])
+    design = SimpleNamespace(MODES=(mode,), STAGE="A", ACCOUNT=account, case_spec=spec)
+    settings = dict(study_mode=mode, study_account=account, case=spec(index),
+                    active_bank=0, active_branch=0, master_clock_node=release.PHI,
+                    master_clock_nodes=[release.PHI], freeze_slots=[])
+    for role,pair in release.PAIRS.items():
+        settings[("primary_hold" if role == "hold" else role)+"_pair"] = list(pair)
+    wave = dict(vdd_V=.9, lsb_V=.1/128, strobe_s=STEP, period_s=1./1.75e9,
+                stop_s=6.85075e-9, saved_signals=list(release.REQUIRED_NODES), conversions=[])
+    values = {n:[.7]*27404 for n in release.REQUIRED_NODES}
+    times = values["time"] = [j*STEP for j in range(27404)]
+    times[4725] += offset
+    rows = []
+    for i,target in enumerate(TARGETS):
+        t0 = i*wave["period_s"]
+        diff = (target-63.5)*wave["lsb_V"]
+        wave["conversions"].append(dict(index=i,expected_code=target,source_diff_V=diff))
+        row = dict(conversion=i,target_code=target,target_diff_V=diff)
+        settings["freeze_slots"].append(dict(row,master_s=t0+38*release.PS))
+        for j in range(bisect_left(times,t0+36*release.PS),bisect_left(times,t0+42*release.PS)):
+            pos = (times[j]-t0)/release.PS
+            values[release.PHI][j] = .9*min(1.,max(0.,38.5-pos))
+            for p,n in release.PAIRS.values():
+                values[p][j],values[n][j] = .7+diff/2,.7-diff/2
+        nodes = {role:dict(diff_V=diff,cm_V=.7) for role in release.PAIRS}
+        assist = {}
+        for t in (37.5,38,38.5,39,39.5,40):
+            at = t0+t*release.PS
+            right = bisect_left(times,at)
+            left = right if times[right]==at else right-1
+            assist["zero_"+str(t)] = dict(time_s=at,nodes=nodes,trace_bracket_s=[times[left],times[right]],
+                bracket_voltage={n:[values[n][left],values[n][right]] for n in release.PAIRS["cml_output"]})
+        row.update(assist_witness=assist,sample_path=dict(master=dict(time_s=t0+38*release.PS,nodes=nodes)),
+                   track_witness=dict(after_standard=dict(time_s=t0+41*release.PS,nodes=nodes)),
+                   source_at_master=nodes["source"],bus_at_master=nodes["bus"],primary_hold_at_master=nodes["hold"])
+        rows.append(row)
+    return design,rows,values,wave,settings
+
+
+class ReleaseGuardTests(unittest.TestCase):
+    def rejected(self,setup):
+        design,rows,values,wave,settings = setup
+        with patch.dict(sys.modules,study_design=design), self.assertRaises(ValueError):
+            release.attach(rows,values,wave,settings)
+        self.assertFalse(any("release_witness" in r for r in rows))
+
+    def test_two_trials_all_indices_and_both_reported_offsets(self):
+        for mode in ("HDLOW","HDCLK"):
+            for i in range(6):
+                setup = fixture(mode,i,(6.225688e-18,6.76536e-18)[i%2])
+                design,rows,values,wave,settings = setup
+                with patch.dict(sys.modules,study_design=design):
+                    release.attach(rows,values,wave,settings)
+                    release.verify(rows,wave,settings)
+                    release.verify([rows[2]],wave,settings)
+                self.assertEqual([r["conversion"] for r in rows if "grid_exception" in r["release_witness"]],[2])
+                w = rows[2]["release_witness"]
+                exc = w["grid_exception"]
+                t = values["time"][4725]
+                self.assertEqual(exc["original_sample_s"],t)
+                self.assertEqual(exc["offset_s"],t-4725*STEP)
+                self.assertEqual(exc["case_index"],i)
+                self.assertEqual(exc["study_mode"],mode)
+                self.assertEqual(w["points"]["38.25"]["trace_bracket_s"],values["time"][4724:4726])
+                self.assertEqual(w["points"]["38.5"]["trace_bracket_s"],values["time"][4725:4727])
+
+    def test_no_exception_for_regular_trace_and_strict_controls(self):
+        for mode in ("HDLOW","HDCLK","TGCROSS","TGONLY"):
+            _,rows,values,wave,settings = fixture(mode,offset=.25e-18)
+            release.attach(rows,values,wave,settings)
+            self.assertFalse(any("grid_exception" in r["release_witness"] for r in rows))
+            release.verify(rows,wave,settings)
+        for mode in ("TGONLY","TGCROSS","PONLY","PCROSS","TGPC","OTHER"):
+            self.rejected(fixture(mode))
+
+    def test_outside_guard_and_invalid_trial(self):
+        for offset in (-1.1e-18,-6.2e-18,6.81e-18,9e-18):
+            self.rejected(fixture(offset=offset))
+        self.rejected(fixture(index=6))
+        for k,v in (("index",True),("group_index",1),("study_account","second"),("study_stage","B")):
+            setup = fixture()
+            setup[-1]["case"][k] = v
+            self.rejected(setup)
+        setup = fixture()
+        setup[0].MODES = ("HDCLK",)
+        self.rejected(setup)
+
+    def test_real_clock_amplitude_neighbor_and_axis_still_checked(self):
+        setup = fixture()
+        setup[2][release.PHI][4725] += 2e-6
+        self.rejected(setup)
+        for j in (4724,4726,152):
+            setup = fixture()
+            setup[2]["time"][j] += 2e-18
+            self.rejected(setup)
+        setup = fixture()
+        for v in setup[2].values():
+            v.pop()
+        self.rejected(setup)
+        setup = fixture()
+        setup[1].pop()
+        self.rejected(setup)
+
+    def test_replay_requires_actual_shared_rails_and_original_evidence(self):
+        design,rows,values,wave,settings = fixture()
+        with patch.dict(sys.modules,study_design=design):
+            release.attach(rows,values,wave,settings)
+            with self.assertRaises(ValueError):
+                release.verify([rows[2],rows[2]],wave,settings)
+            for edit in ("offset","record","rails","shared","other"):
+                copies = deepcopy(rows)
+                w = copies[2]["release_witness"]
+                if edit == "offset":
+                    w["grid_exception"]["offset_s"] = 6e-18
+                elif edit == "record":
+                    del w["grid_exception"]
+                elif edit == "rails":
+                    w["points"]["38.25"]["bracket_voltage"]["srcp"][1] += .001
+                elif edit == "shared":
+                    w["points"]["38.25"]["trace_bracket_s"][1] -= 1e-19
+                else:
+                    copies[1]["release_witness"]["points"]["38.25"]["trace_bracket_s"][1] += 2e-18
+                with self.assertRaises(ValueError):
+                    release.verify(copies,wave,settings)

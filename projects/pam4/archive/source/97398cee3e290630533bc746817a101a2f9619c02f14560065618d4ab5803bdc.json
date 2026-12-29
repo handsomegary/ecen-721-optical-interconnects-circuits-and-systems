@@ -1,0 +1,51 @@
+{
+  "schema": "pam4_sar7_case29_retained_audit_v1",
+  "source_case_id": "sar7_29_tt_b1_tail_assist_local",
+  "source_slurm_job_id": "763344",
+  "source_manifest_sha256": "319b4068899ddde6792e32c5d5ebd7da509ee0da2eb7f80787a8b4692a1be8cc",
+  "source_summary_sha256": "805ff0458db46ab47305ea589f52721e9d63c71cd87037f4c4809173c6cff275",
+  "source_tran_sha256": "88191d358458be11718c0f4af8b08dc538b62d64dfd81a9eaab9648f9bb1f31a",
+  "source_tran_bytes": 101547890,
+  "source_outbox_sha256": "61cb33bb34cd927e347242a5a75c695409af982611269a13baeef6520fd44dc5",
+  "conversions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "expected_codes": [
+    64,
+    0,
+    127,
+    31,
+    96,
+    63,
+    65,
+    85,
+    42,
+    1
+  ],
+  "original_read_codes": [
+    64,
+    0,
+    127,
+    31,
+    95,
+    64,
+    64,
+    86,
+    43,
+    0
+  ],
+  "accepted_jobs": 0,
+  "solvers": 0,
+  "raw_parse_limit": 1,
+  "source_write_allowed": false,
+  "formal_adc_screen_applicable": false
+}
